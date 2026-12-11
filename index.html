@@ -337,17 +337,36 @@ function declineSwap(id){
   sw.status = 'declined'; save(); toast('We’ve let them know'); render();
 }
 
+/* a book moves the moment that half of the swap is ticked, not when the whole thing closes */
+function applyHalves(sw){
+  var hasMine = S.shelf.some(function(x){ return x.title === sw.mine; });
+  if(sw.gave && hasMine){
+    S.shelf = S.shelf.filter(function(x){ return x.title !== sw.mine; });
+  } else if(!sw.gave && !hasMine && sw.status !== 'done'){
+    S.shelf.push({title: sw.mine, author: (cat(sw.mine) || {}).a || '',
+      tint: TINTS[S.shelf.length % TINTS.length], status: 'promised', promisedTo: sw.other.name});
+  }
+  var theirs = S.shelf.filter(function(x){ return x.title === sw.theirs && x.from === sw.other.name; });
+  if(sw.got && !theirs.length){
+    S.shelf.push({title: sw.theirs, author: (cat(sw.theirs) || {}).a || '',
+      tint: TINTS[S.shelf.length % TINTS.length], status: 'up', from: sw.other.name});
+    S.wishes = S.wishes.filter(function(w){ return w.title !== sw.theirs; });
+  } else if(!sw.got && theirs.length){
+    S.shelf = S.shelf.filter(function(x){ return !(x.title === sw.theirs && x.from === sw.other.name); });
+  }
+}
+
 function completeSwap(sw){
   sw.status = 'done';
   S.saved += 8;
-  S.shelf = S.shelf.filter(function(x){ return x.title !== sw.mine; });
-  S.wishes = S.wishes.filter(function(w){ return w.title !== sw.theirs; });
-  S.shelf.push({title:sw.theirs, author:(cat(sw.theirs)||{}).a || '', tint:TINTS[S.shelf.length % TINTS.length], status:'up', from:sw.other.name});
+  applyHalves(sw);
   save();
 }
 
 function callOffSwap(sw){
   sw.status = 'declined';
+  sw.gave = false; sw.got = false;
+  applyHalves(sw);
   S.shelf.forEach(function(x){ if(x.title === sw.mine){ x.status = 'up'; x.promisedTo = null; } });
   S.wishes.forEach(function(w){ if(w.title === sw.theirs) w.asked = false; });
   save();
@@ -1443,7 +1462,7 @@ function wire(){
     el.onclick = function(){
       var sw = swapById(el.getAttribute('data-on')); if(!sw) return;
       var k = el.getAttribute('data-hand');
-      sw[k] = !sw[k]; save(); render();
+      sw[k] = !sw[k]; applyHalves(sw); save(); render();
     };
   });
   app.querySelectorAll('[data-half]').forEach(function(el){
