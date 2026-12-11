@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHOMP - Test V1</title>
+<meta name="claude:search" content="A working test version of CHOMP, a book-swapping app for primary school parents. You set up a child, put books on a swap shelf, add books they want to read, ask another family for a swap, arrange it in a message thread, confirm the handover and hand the phone to your child to name their bookworm. Every screen has a feedback button and there is a short questionnaire at the end. Chunky hand-drawn style in cream, lime and tangerine; a prototype or clickable demo of a kids' book swap app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--paper:#FFF4E0;--ink:#0E2E38;--lime:#8FD14F;--tang:#FF7A2F;--gum:#FF5C9E;--butter:#FFD23F;--sky:#4FC3E8;--lilac:#B48DE8;--petrol:#0E2E38;--plate:#17424F;--hair:#E2D9C8;--dim:#6B5B46;--dim2:#7A6A55;--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#E8DCC4;font-family:'Nunito',system-ui,sans-serif;color:var(--ink)}
+body{display:flex;justify-content:center;min-height:100vh}
+#phone{width:100%;max-width:430px;background:var(--paper);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:540px}
+@media(min-width:600px){body{align-items:center;padding:16px 0}#phone{height:844px;height:min(844px, calc(100dvh - 32px));min-height:420px;border:4px solid var(--ink);border-radius:36px;box-shadow:10px 10px 0 rgba(14,46,56,.25)}}
+#app{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column}
+@media(min-width:600px){#app{height:auto}}
+h1{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;margin:0;line-height:1.08}
+p{margin:0}
+button,a.btn{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.scr{display:flex;flex-direction:column;flex:1;min-height:0}
+.pad{padding:0 22px}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column}
+.btn-p{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);min-height:62px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;width:100%}
+.btn-s{display:flex;align-items:center;justify-content:center;background:var(--paper);border:3px solid var(--ink);border-radius:999px;min-height:56px;font-weight:800;font-size:16px;width:100%}
+.lnk{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.btn-t{min-height:46px;font-weight:800;font-size:15px;color:var(--dim);text-decoration:underline;width:100%}
+.btn-o{display:flex;align-items:center;gap:9px;width:100%;background:var(--white);border:3px solid var(--ink);border-radius:999px;padding:0 16px;min-height:48px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;text-align:left}
+.back{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--white);border:3px solid var(--ink);border-radius:999px;flex:0 0 auto}
+.hdr{display:flex;align-items:center;gap:13px;padding:16px 20px 12px}
+#top{flex:0 0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;
+  padding:9px 16px;background:var(--paper);border-bottom:3px solid var(--ink);z-index:30}
+.howart{flex:0 0 auto;width:clamp(134px,23dvh,196px);height:clamp(134px,23dvh,196px);border-radius:999px;background:var(--plate);
+  display:flex;align-items:center;justify-content:center}
+.howart svg{width:72%;height:72%}
+.howh{flex:0 0 auto;height:clamp(56px,9.6dvh,82px);display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:clamp(29px,4.4dvh,38px);line-height:1.05}
+.howp{flex:0 0 auto;height:clamp(64px,9.5dvh,80px);margin:0;text-align:center;font-size:clamp(16px,2.1dvh,18px);font-weight:700;
+  color:#A9C6D1;line-height:1.45}
+.hownote{font-size:13px;font-weight:700;color:#8FAFBB;line-height:1.5;text-align:center;height:40px;margin:0}
+.howpane{touch-action:pan-y;padding-top:clamp(10px,5dvh,54px)}
+.howslide{animation:howin .18s ease-out}
+@keyframes howin{from{opacity:.35;transform:translateX(var(--howfrom,18px))}to{opacity:1;transform:none}}
+.wormchip{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:none;padding:0}
+.wormchip:active svg{transform:scale(.92)}
+.wormchip svg{width:40px;height:40px;transition:transform .08s}
+.wormchip svg ellipse{stroke-width:2.95}
+#top .mark{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:23px;letter-spacing:.3px;text-align:center;justify-self:center;color:#C44A0F;line-height:1.3}
+.eyebrow{font-size:13px;font-weight:800;color:var(--dim);letter-spacing:.7px}
+.sub{font-size:17px;font-weight:700;color:#4B3F2E;line-height:1.45}
+.row{display:flex;gap:13px;align-items:center;padding:12px 0;border-top:2px solid var(--hair);text-decoration:none;color:inherit}
+.cov{flex:0 0 38px;height:52px;border-radius:5px;border:2px solid var(--ink)}
+.wshgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px 26px;padding:6px 20px 14px}
+.wsh{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wshtop{position:relative;display:block}
+.wshcov{position:relative;width:100%;height:224px;border-radius:9px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+  padding:13px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;text-align:left}
+.wsh:not(.ready) .wshcov{opacity:.74;box-shadow:3px 3px 0 var(--hair);border-style:dashed}
+.wsht{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.06;overflow-wrap:anywhere;padding-right:30px}
+.wsht.long{font-size:15.5px}
+.wsht.xlong{font-size:14px;letter-spacing:-.2px}
+.wsha{font-size:10.5px;font-weight:800;opacity:.75;line-height:1.2}
+/* a slow sweep of light, the way a thing in a shop window catches the eye */
+.shine{position:absolute;top:-60%;left:-120%;width:60%;height:260%;transform:rotate(18deg);pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.62) 50%,rgba(255,255,255,0) 100%);
+  animation:sweep 4.6s ease-in-out infinite}
+@keyframes sweep{0%{left:-120%}38%{left:150%}100%{left:150%}}
+.wshx{position:absolute;z-index:3;top:8px;right:8px;width:30px;height:30px;border-radius:999px;background:var(--paper);
+  border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;line-height:1;padding:0}
+.wshtag{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;font-weight:800;color:#2F5415;line-height:1.3}
+.wshtag.off{color:var(--dim2);font-weight:700}
+.spark{display:flex;flex:0 0 auto;margin-top:1px}
+.wshask{background:var(--tang);border:3px solid var(--ink);border-radius:999px;min-height:46px;box-shadow:3px 3px 0 var(--ink);
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px}
+.wshask:active{transform:translate(3px,3px);box-shadow:none}
+.t10grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 26px;padding:24px 20px 14px}
+
+.t10{width:100%;min-width:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:11px}
+.t10top{position:relative;display:block}
+.rank{position:absolute;z-index:3;top:-11px;left:-11px;width:36px;height:36px;border-radius:999px;background:var(--butter);
+  border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;line-height:1;transform:rotate(-8deg);user-select:none}
+.rank.ten{font-size:14px;letter-spacing:-.5px}
+.t10cov{position:relative;z-index:2;width:100%;height:224px;border-radius:9px;border:3px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:13px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.t10t{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.06;overflow-wrap:anywhere;text-indent:24px;padding-right:32px}
+.t10t.long{font-size:15.5px}
+.t10t.xlong{font-size:14px;letter-spacing:-.2px}
+.t10a{font-size:10.5px;font-weight:800;opacity:.75;line-height:1.2;overflow-wrap:anywhere}
+.t10w{position:absolute;z-index:4;top:8px;right:8px;width:34px;height:34px;border-radius:999px;background:var(--paper);
+  border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:2px 2px 0 var(--ink);opacity:.72}
+.t10w .full{display:none}
+.t10w.on{opacity:1}
+.t10w.on .full{display:block}
+.t10w.on svg:first-child{display:none}
+.t10w:active{transform:translate(2px,2px);box-shadow:none}
+.t10w.pop{animation:heartpop .32s ease-out}
+@keyframes heartpop{0%{transform:scale(1)}40%{transform:scale(1.38)}100%{transform:scale(1)}}
+.t10cov{text-align:left;cursor:pointer}
+.t10m{background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:0}
+.t10n{font-size:13.5px;font-weight:800;line-height:1.25}
+.t10h{font-size:12.5px;font-weight:700;line-height:1.3}
+.card{background:var(--white);border:3px solid var(--ink);border-radius:20px;padding:16px}
+.pill{font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:4px 9px;display:inline-block}
+input{font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:0 16px;min-height:60px;width:100%}
+input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.fieldbox:focus-within{box-shadow:4px 4px 0 var(--ink),0 0 0 2px var(--ink)}
+.fieldbox input:focus{outline:none}
+#nav{flex:0 0 auto;z-index:35;display:none;background:var(--paper);border-top:3px solid var(--ink)}
+@media(min-width:600px){#nav{border-radius:0 0 32px 32px}}
+#nav .t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;font-size:10.5px;padding:0 2px;font-weight:800;letter-spacing:.3px;color:var(--dim);background:none}
+#nav .t[aria-current=page]{color:var(--ink)}
+#nav .t svg{box-sizing:content-box;opacity:.6;padding:4px 15px;border-radius:999px;border:2px solid transparent}
+/* a CSS variable in an SVG stroke attribute is ignored, so set the stroke here instead */
+#nav .t svg *{stroke:currentColor}
+#nav .t[aria-current=page] svg{opacity:1;background:var(--lime);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+#fab{position:absolute;z-index:40;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:var(--butter);border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);min-height:46px;padding:0 16px;font-weight:800;font-size:14px}
+@media(min-width:600px){#fab{position:absolute}}
+#veil{position:fixed;inset:0;z-index:50;background:rgba(14,46,56,.5);display:none}
+@media(min-width:600px){#veil{position:absolute;border-radius:32px}}
+#sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:4px solid var(--ink);border-radius:28px 28px 0 0;padding:20px 20px 24px;max-height:92%;overflow:auto}
+#toast{position:absolute;z-index:60;left:50%;transform:translateX(-50%);bottom:136px;background:var(--ink);color:var(--paper);font-weight:800;font-size:14px;padding:12px 18px;border-radius:999px;display:none}
+@media(min-width:600px){#toast{position:absolute}}
+textarea{font-family:inherit;font-size:16px;font-weight:600;width:100%;min-height:96px;background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:12px 14px;resize:vertical}
+.tag{font-weight:800;font-size:14px;background:var(--white);border:3px solid var(--ink);border-radius:999px;padding:9px 15px}
+.tag[aria-pressed=true]{background:var(--butter)}
+.tile{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;border:4px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;text-decoration:none;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="top"></div>
+<div id="app"></div>
+  <button id="fab" aria-label="Leave feedback about this screen">Feedback</button>
+  <nav id="nav" aria-label="Main"></nav>
+  <div id="veil"><div id="sheet"></div></div>
+  <div id="toast" role="status"></div>
+</div>
+
+<script>
+/* ---------- the worm ---------- */
+var ICON = {
+  books:'<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="3.5" y="7" width="4.5" height="13" rx="1" fill="none" stroke="#9C8D76" stroke-width="2"/><rect x="9.5" y="4" width="4.5" height="16" rx="1" fill="none" stroke="#9C8D76" stroke-width="2"/><path d="M16.6 7.4l4 1.2-3.3 11-4-1.2z" fill="none" stroke="#9C8D76" stroke-width="2" stroke-linejoin="round"/></svg>',
+  back:'<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#0E2E38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  swap:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h12l-3-3M20 15H8l3 3" stroke="#0E2E38" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0E2E38"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#8FD14F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.5-7-9.5A4.5 4.5 0 0112 8a4.5 4.5 0 017 2.5c0 5-7 9.5-7 9.5z" fill="#FF5C9E" stroke="#0E2E38" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 01-8 8H5l1.6-3.2A8 8 0 1120 12z" fill="none" stroke="#0E2E38" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4 1.6 5.6 1.6 5.6H4.4S6 14 6 10z" fill="none" stroke="#0E2E38" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.8 18.6a2.2 2.2 0 0 0 4.4 0" fill="none" stroke="#0E2E38" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  search:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#0E2E38" stroke-width="2.8" fill="none"/><path d="M16.5 16.5L21 21" stroke="#0E2E38" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#0E2E38" stroke-width="3" stroke-linecap="round"/></svg>',
+  cam:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="#0E2E38" stroke-width="2.6" fill="none"/><path d="M9 7l1.5-2.5h3L15 7" stroke="#0E2E38" stroke-width="2.6" fill="none" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="4" stroke="#0E2E38" stroke-width="2.6" fill="none"/></svg>',
+  bar:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5v14M7 5v14M10 5v14M13.5 5v14M16 5v14M19.5 5v14" stroke="#0E2E38" stroke-width="2" stroke-linecap="round"/></svg>',
+  abc:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 18V8h16v10M4 12h16" stroke="#0E2E38" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'
+};
+var NAVICON = {"home": "<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" aria-hidden=\"true\"><path d=\"M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/></svg>", "books": "<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\"/><rect x=\"11\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\"/><path d=\"M18.5 5.5l2.5 14\" stroke=\"#0E2E38\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "settings": "<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\"/><path d=\"M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8\" stroke=\"#0E2E38\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "discover": "<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.2\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\"/><circle cx=\"16.5\" cy=\"10\" r=\"2.6\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\"/><path d=\"M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 14.5c2.4 0 4.5 1.6 4.5 4.5\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "swaps": "<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" aria-hidden=\"true\"><path d=\"M4 9h12l-3-3M20 15H8l3 3\" stroke=\"#0E2E38\" stroke-width=\"2.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "messages": "<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 01-8 8H5l1.6-3.2A8 8 0 1120 12z\" fill=\"none\" stroke=\"#0E2E38\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/></svg>"};
+/* let each icon take the tab's own colour */
+Object.keys(NAVICON).forEach(function(k){ NAVICON[k] = NAVICON[k].split('#0E2E38').join('currentColor'); });
+/* the tabs changed jobs, so two icons follow them */
+NAVICON.discover = '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">'
+  + '<rect x="3.4" y="6" width="4.6" height="14" rx="1"/><rect x="9.7" y="4" width="4.6" height="16" rx="1"/>'
+  + '<path d="M16.9 7.2l3.9 1.1-3.1 10.6-3.9-1.1z"/></svg>';
+NAVICON.books = '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">'
+  + '<path d="M12 20.3C7.2 17 4 14 4 10.3 4 7.4 6.2 5.5 8.6 5.5c1.6 0 2.8 .8 3.4 1.9 .6-1.1 1.8-1.9 3.4-1.9C17.8 5.5 20 7.4 20 10.3c0 3.7-3.2 6.7-8 10z"/></svg>';
+var NAVTABS = [['home','Home'],['discover','Library'],['books','Wishlist'],['swaps','Swaps'],['messages','Messages']];
+var TINTS = ['#FF5C9E','#FFD23F','#4FC3E8','#B48DE8','#8FD14F','#FF7A2F'];
+function tintOf(title){
+  var n = 0;
+  for(var i = 0; i < title.length; i++) n = (n * 31 + title.charCodeAt(i)) % 9973;
+  return TINTS[n % TINTS.length];
+}
+
+/* ---------- made-up catalogue: these people and books are invented ---------- */
+var CATALOGUE = [
+  {t:'The Twits', a:'Roald Dahl', age:'AGE 7–10', pages:'96 PAGES', kid:"Two revolting people keep playing tricks on each other until the monkeys get their revenge."},
+  {t:'Mr Gum', a:'Andy Stanton', age:'AGE 6–9', pages:'176 PAGES', kid:"A horrible man hates children and a dog called Jake keeps ruining his garden."},
+  {t:'The Worst Witch', a:'Jill Murphy', age:'AGE 7–10', pages:'232 PAGES', kid:"A girl at witch school who's rubbish at spells and keeps getting into massive trouble."},
+  {t:'Mud Pie Club', a:'Sam Copeland', age:'AGE 6–9', pages:'176 PAGES', kid:"Some kids make mud pies in a garden and it goes very wrong, in a good way."},
+  {t:'Dragon Mountain', a:'Katie & Kevin Tsang', age:'AGE 8–11', pages:'320 PAGES', kid:"A boy goes to camp in China and finds an actual dragon inside a mountain."},
+  {t:'Wimpy Kid: Hard Luck', a:'Jeff Kinney', age:'AGE 8–12', pages:'224 PAGES', kid:"Greg's best friend gets a girlfriend so Greg has nobody to sit with and it's a disaster."},
+  {t:'Cat Kid Comic Club', a:'Dav Pilkey', age:'AGE 7–10', pages:'176 PAGES', kid:"Baby frogs learn to make comics and argue about absolutely everything."},
+  {t:'The Boy at the Back of the Class', a:'Onjali Q. Raúf', age:'AGE 8–12', pages:'320 PAGES', kid:"A new boy doesn't talk, and four friends make a mad plan to help him find his family."},
+  {t:'Pippi Longstocking', a:'Astrid Lindgren', age:'AGE 6–9', pages:'160 PAGES', kid:"A girl with no parents lives on her own with a monkey and a horse and does what she likes."},
+  {t:'Charlotte’s Web', a:'E.B. White', age:'AGE 7–10', pages:'192 PAGES', kid:"A spider saves a pig's life by writing words in her web. The ending is very sad."}
+];
+var OTHERS = [
+  {name:'Omar',  grown:'Zoe',    rel:"Omar's mum",  has:['Dragon Mountain','The Worst Witch']},
+  {name:'Fen',   grown:'Kemi',   rel:"Fen's dad",   has:['Wimpy Kid: Hard Luck','Cat Kid Comic Club']},
+  {name:'Tilda', grown:'Dervla', rel:"Tilda's mum", has:['Pippi Longstocking','The Boy at the Back of the Class']},
+  {name:'Ayo',   grown:'Bisi',   rel:"Ayo's mum",   has:['Dragon Mountain','Charlotte\u2019s Web','Mr Gum']},
+  {name:'Senna', grown:'Marta',  rel:"Senna's mum", has:['Cat Kid Comic Club','The Twits']},
+  {name:'Rafi',  grown:'Yusuf',  rel:"Rafi's dad",  has:['Dragon Mountain','Mud Pie Club']},
+  {name:'Immy',  grown:'Hannah', rel:"Immy's mum",  has:['The Worst Witch','Wimpy Kid: Hard Luck','Pippi Longstocking']}
+];
+/* how many people in the group have each one on a wishlist (invented) */
+var WANTS = {'Dragon Mountain':11,'Cat Kid Comic Club':9,'Wimpy Kid: Hard Luck':8,'The Worst Witch':7,
+  'The Boy at the Back of the Class':6,'Charlotte\u2019s Web':5,'The Twits':5,'Pippi Longstocking':4,
+  'Mr Gum':3,'Mud Pie Club':2};
+function wants(title){ return WANTS[title] || 0; }
+
+/* the tab bar's own icons: stroke in currentColor so each tab can colour its own */
+function navIcon(key){
+  var o = '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var d = {
+    home:    '<path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    discover:'<circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/>',
+    swaps:   '<path d="M4 8.5h13M14 5.5l3 3-3 3"/><path d="M20 15.5H7M10 12.5l-3 3 3 3"/>',
+    messages:'<path d="M20.5 12c0 3.9-3.8 7-8.5 7-1 0-2-.1-2.9-.4L4 20l1.5-3.5C4.2 15.2 3.5 13.7 3.5 12c0-3.9 3.8-7 8.5-7s8.5 3.1 8.5 7z"/>',
+    books:   '<rect x="3.6" y="6" width="4.4" height="14" rx="1"/><rect x="9.6" y="4" width="4.4" height="16" rx="1"/><path d="M16.8 7.2l3.9 1.1-3.1 10.6-3.9-1.1z"/>'
+  };
+  return o + (d[key] || d.home) + '</svg>';
+}
+function holdersOf(title){ return OTHERS.filter(function(o){ return o.has.indexOf(title) > -1; }); }
+function mostWanted(){
+  return CATALOGUE.slice().sort(function(a, b){ return wants(b.t) - wants(a.t); }).slice(0, 10);
+}
+function cat(title){ for(var i=0;i<CATALOGUE.length;i++) if(CATALOGUE[i].t===title) return CATALOGUE[i]; return null; }
+function holderOf(title){ for(var i=0;i<OTHERS.length;i++) if(OTHERS[i].has.indexOf(title)>-1) return OTHERS[i]; return null; }
+
+/* ---------- state ---------- */
+var S;
+function fresh(){
+  return {
+    step:'howitworks', child:'', year:'3',
+    shelf:[], wishes:[], saved:0, notif:null, worm:{char:0, name:''},
+    swaps:[], stack:[], swapTab:'in', nextId:1, how:0, seen:[],
+    feedback:[], survey:null, started:Date.now()
+  };
+}
+function load(){
+  try{ var raw = localStorage.getItem('chomp-proto-v2'); if(raw){ S = JSON.parse(raw); return; } }catch(e){}
+  S = fresh();
+}
+function save(){ try{ localStorage.setItem('chomp-proto-v2', JSON.stringify(S)); }catch(e){} }
+load();
+
+/* where back goes when there is no history — after a reload, or straight into a deep link */
+var PARENT = {home:'home', howitworks:'settings', obName:'howitworks',
+  obWorm:'obName', settings:'home', messages:'home', add:'discover',
+  addtype:'add', addscan:'add', addphoto:'add', addconfirm:'add', addunknown:'addtype',
+  book:'home', mybook:'discover', addwish:'books', swap:'messages', didithappen:'swaps', notifs:'home',
+  swapped:'swaps', survey:'home', thanks:'home', inbox:'settings'};
+function hist(){ if(!S.stack) S.stack = []; return S.stack; }
+function go(step, opts){
+  opts = opts || {};
+  if(!opts.replace && S.step && S.step !== step) hist().push(S.step);
+  S.step = step; S.arg = opts.arg || null; save(); render();
+  try{ document.getElementById('app').scrollTop = 0; window.scrollTo(0,0); }catch(e){}
+}
+function back(){
+  /* inside the opening cards, step back a card first */
+  if(S.step === 'howitworks' && (S.how || 0) > 0){ S.how--; save(); render(); return; }
+  var p = hist().pop() || PARENT[S.step] || 'home';
+  /* first run is name then worm, so back stays inside that pair */
+  if(firstRun()){
+    if(S.step === 'obWorm') p = 'obName';
+    else if(S.step === 'obName') p = 'howitworks';
+  }
+  S.step = p; save(); render();
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.style.display='none'; }, 2200);
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* the other family answers after a short pause, so the test has two sides */
+/* ---------- the other people act on a timer, so one phone shows both sides ---------- */
+function theyAnswer(id){
+  setTimeout(function(){
+    var sw = swapById(id);
+    if(!sw || sw.status !== 'pending' || sw.dir !== 'out') return;
+    sw.status = 'agreed';
+    sw.thread.push({who:'them', text:'Lovely! Easiest for us is at pickup — I’ll put it in the bag tomorrow?'});
+    save();
+    if(S.step === 'swaps' || S.step === 'discover' || S.step === 'swap') render();
+    toast(sw.other.grown + ' said yes');
+  }, 5000);
+}
+
+function someoneAsksUs(){
+  var mine = S.shelf.filter(function(b){ return b.status === 'up'; });
+  if(!mine.length) return;
+  if(liveSwaps().some(function(s){ return s.dir === 'in' && s.status === 'pending'; })) return;
+  if(S.askedUs || S.asking) return;
+  S.asking = true;
+  setTimeout(function(){
+    S.asking = false;
+    var free = S.shelf.filter(function(b){ return b.status === 'up'; });
+    if(!free.length) return;          /* everything is promised: try again later */
+    if(S.askedUs) return;
+    S.askedUs = true;
+    var o = OTHERS[0];
+    var sw = {id:'s'+(S.nextId++), dir:'in', mine:free[0].title, theirs:o.has[1] || o.has[0],
+              other:o, status:'pending', gave:false, got:false, thread:[
+                {who:'them', text:'Hi! '+o.name+' would love '+free[0].title+'. We could swap '+(o.has[1]||o.has[0])+' for it?'}
+              ]};
+    liveSwaps().push(sw); save();
+    if(S.step === 'swaps' || S.step === 'discover') render();
+    if(S.step !== 'discover') toast(o.grown + ' wants to swap');
+  }, 9000);
+}
+
+function askToSwap(title, who){
+  var h = who ? OTHERS.filter(function(o){ return o.name === who; })[0] : holderOf(title);
+  if(!h) h = holderOf(title);
+  if(!h){ toast('Nobody has this one yet'); return; }
+  var mine = S.shelf.filter(function(b){ return b.status === 'up'; });
+  if(!mine.length){ toast('Put a book up first'); go('discover'); return; }
+  var give = mine[0];
+  S.wishes.forEach(function(w){ if(w.title === title) w.asked = true; });
+  var sw = {id:'s'+(S.nextId++), dir:'out', mine:give.title, theirs:title, other:h,
+            status:'pending', gave:false, got:false, thread:[
+              {who:'me', text:'Hi '+h.grown+'! '+(S.child||'Our one')+' and '+h.name+' would like to swap '+give.title+' for '+title+'.'}
+            ]};
+  liveSwaps().push(sw);
+  S.shelf.forEach(function(x){ if(x.title === give.title){ x.status = 'promised'; x.promisedTo = h.name; } });
+  save(); toast('Offer sent to ' + h.grown);
+  S.stack = []; S.swapTab = 'out'; go('swaps', {replace:true});
+  theyAnswer(sw.id);
+}
+
+function acceptSwap(id){
+  var sw = swapById(id); if(!sw) return;
+  sw.status = 'agreed';
+  sw.thread.push({who:'me', text:'Yes, lovely — when suits you?'});
+  S.shelf.forEach(function(x){ if(x.title === sw.mine){ x.status = 'promised'; x.promisedTo = sw.other.name; } });
+  save(); go('swap', {arg:id});
+}
+
+function declineSwap(id){
+  var sw = swapById(id); if(!sw) return;
+  sw.status = 'declined'; save(); toast('We’ve let them know'); render();
+}
+
+function completeSwap(sw){
+  sw.status = 'done';
+  S.saved += 8;
+  S.shelf = S.shelf.filter(function(x){ return x.title !== sw.mine; });
+  S.wishes = S.wishes.filter(function(w){ return w.title !== sw.theirs; });
+  S.shelf.push({title:sw.theirs, author:(cat(sw.theirs)||{}).a || '', tint:TINTS[S.shelf.length % TINTS.length], status:'up', from:sw.other.name});
+  save();
+}
+
+function callOffSwap(sw){
+  sw.status = 'declined';
+  S.shelf.forEach(function(x){ if(x.title === sw.mine){ x.status = 'up'; x.promisedTo = null; } });
+  S.wishes.forEach(function(w){ if(w.title === sw.theirs) w.asked = false; });
+  save();
+}
+
+/* ---------- screens ---------- */
+var V = {};
+
+/* ---------- the worms you can be ---------- */
+var WORMS = [
+  {id:0, name:'Lime',   body:'#8FD14F', trim:'#5FA32A', extra:''},
+  {id:1, name:'Sky',    body:'#4FC3E8', trim:'#2A93B8', extra:'<circle cx="14" cy="17" r="7.4" fill="none" stroke="#0E2E38" stroke-width="1.6"/><circle cx="26" cy="17" r="7.4" fill="none" stroke="#0E2E38" stroke-width="1.6"/><path d="M21.4 16.6h-2.8" stroke="#0E2E38" stroke-width="1.6"/>'},
+  {id:2, name:'Bubble', body:'#FF5C9E', trim:'#C9306E', extra:'<path d="M9 8.5l3 3.5M31 8.5l-3 3.5" stroke="#0E2E38" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="7.4" r="2.2" fill="#FFD23F" stroke="#0E2E38" stroke-width="1.6"/><circle cx="32" cy="7.4" r="2.2" fill="#FFD23F" stroke="#0E2E38" stroke-width="1.6"/>'},
+  {id:3, name:'Butter', body:'#FFD23F', trim:'#C9A227', extra:'<circle cx="9.5" cy="24" r="1.5" fill="#FF7A2F"/><circle cx="30.5" cy="24" r="1.5" fill="#FF7A2F"/><circle cx="12" cy="27.5" r="1.2" fill="#FF7A2F"/><circle cx="28" cy="27.5" r="1.2" fill="#FF7A2F"/>'},
+  {id:4, name:'Lilac',  body:'#B48DE8', trim:'#7D4FC4', extra:'<path d="M9 10.5c1.6-2 4-2.6 6-1.6M31 10.5c-1.6-2-4-2.6-6-1.6" stroke="#0E2E38" stroke-width="2.4" stroke-linecap="round" fill="none"/>'},
+  {id:5, name:'Tango',  body:'#FF7A2F', trim:'#C44A0F', extra:'<path d="M20 4.5v4" stroke="#0E2E38" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="3" r="2.6" fill="#8FD14F" stroke="#0E2E38" stroke-width="2"/>'}
+];
+function tabHead(title){
+  return '<div style="padding:20px 20px 10px"><h1 style="font-size:30px">'+title+'</h1></div>';
+}
+var GROUP = 'Your group';   /* placeholder until the real one is named */
+var HOWART0 = '<svg viewBox=\"0 0 64 64\" width=\"140\" height=\"140\" aria-hidden=\"true\"><rect x=\"12\" y=\"15\" width=\"40\" height=\"12\" rx=\"2\" fill=\"#8FD14F\" stroke=\"#0E2E38\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><rect x=\"46.4\" y=\"17.1\" width=\"4\" height=\"7.8\" rx=\"1\" fill=\"#FFF4E0\" stroke=\"#0E2E38\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"7\" y=\"28\" width=\"48\" height=\"12\" rx=\"2\" fill=\"#FF5C9E\" stroke=\"#0E2E38\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><rect x=\"49.4\" y=\"30.1\" width=\"4\" height=\"7.8\" rx=\"1\" fill=\"#FFF4E0\" stroke=\"#0E2E38\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"41\" width=\"42\" height=\"12\" rx=\"2\" fill=\"#FFD23F\" stroke=\"#0E2E38\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><rect x=\"47.4\" y=\"43.1\" width=\"4\" height=\"7.8\" rx=\"1\" fill=\"#FFF4E0\" stroke=\"#0E2E38\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>';
+var HOWART1 = '<svg viewBox=\"0 0 64 64\" width=\"140\" height=\"140\" aria-hidden=\"true\"><path d=\"M32 52 C20 43, 10 35, 10 25.5 C10 18, 16 14, 22 14 c4.6 0 8 2.8 10 6 c2 -3.2 5.4 -6 10 -6 c6 0 12 4 12 11.5 C54 35 44 43 32 52 z\" fill=\"#FF5C9E\" stroke=\"#0E2E38\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><path d=\"M56 2 Q57.08 6.92 62 8 Q57.08 9.08 56 14 Q54.92 9.08 50 8 Q54.92 6.92 56 2 Z\" fill=\"#FFD23F\" stroke=\"#0E2E38\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 38.8 Q9.936 43.064 14.2 44 Q9.936 44.936 9 49.2 Q8.064 44.936 3.8 44 Q8.064 43.064 9 38.8 Z\" fill=\"#FFF4E0\" stroke=\"#0E2E38\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7.5 8 Q8.22 11.28 11.5 12 Q8.22 12.72 7.5 16 Q6.78 12.72 3.5 12 Q6.78 11.28 7.5 8 Z\" fill=\"#4FC3E8\" stroke=\"#0E2E38\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>';
+var HOWART2 = '<svg viewBox=\"0 0 64 64\" width=\"150\" height=\"150\" aria-hidden=\"true\"><path d=\"M54.5 29 L54.5 24.5 A13.5 13.5 0 0 0 41 11 L18 11 L18 4 L5 15.5 L18 27 L18 20 L41 20 A4.5 4.5 0 0 1 45.5 24.5 L45.5 29 Z\" fill=\"#FFD23F\" stroke=\"#0E2E38\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><g transform=\"rotate(180 32 32)\"><path d=\"M54.5 29 L54.5 24.5 A13.5 13.5 0 0 0 41 11 L18 11 L18 4 L5 15.5 L18 27 L18 20 L41 20 A4.5 4.5 0 0 1 45.5 24.5 L45.5 29 Z\" fill=\"#8FD14F\" stroke=\"#0E2E38\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/></g></svg>';
+var HOWWORM = '<svg viewBox=\"0 0 40 40\" width=\"34\" height=\"34\" aria-hidden=\"true\"><ellipse cx=\"20\" cy=\"21\" rx=\"17\" ry=\"15\" fill=\"#4FC3E8\" stroke=\"#0E2E38\" stroke-width=\"3\"/><circle cx=\"14\" cy=\"17\" r=\"5.5\" fill=\"#FFF4E0\"/><circle cx=\"26\" cy=\"17\" r=\"5.5\" fill=\"#FFF4E0\"/><circle cx=\"15\" cy=\"18\" r=\"2.4\" fill=\"#0E2E38\"/><circle cx=\"27\" cy=\"18\" r=\"2.4\" fill=\"#0E2E38\"/><path d=\"M12 26 C15 32, 25 32, 28 26 Z\" fill=\"#0E2E38\"/><path d=\"M16 27.5 l2.5 3.5 2.5 -3.5 z\" fill=\"#FFF4E0\"/></svg>';
+function myWorm(){ return WORMS[(S.worm && S.worm.char) || 0]; }
+
+function firstRun(){ return !(S.worm && S.worm.name); }
+/* move between the opening cards, by swipe or by button */
+function howStep(dir){
+  var i = (S.how || 0) + dir;
+  if(i < 0) return;
+  if(i > 2){ howDone(); return; }
+  S.how = i; S.howFrom = dir; save(); render();
+}
+function howDone(){
+  S.how = 0; save();
+  if(!firstRun() && S.child) back();
+  else { S.stack = []; go(firstRun() ? 'obName' : 'home', {replace:true}); }
+}
+/* what's happened since you last looked — worked out from the swaps and the wishlist */
+var NOTECACHE = [];
+function notes(){
+  var out = [];
+  liveSwaps().forEach(function(s){
+    if(s.status === 'pending' && s.dir === 'in')
+      out.push({k:'in-'+s.id, t:s.other.grown+' wants to swap',
+        b:s.other.name+' asked for '+s.mine+', and offered '+s.theirs+'.', go:'swaps', tab:'in'});
+    else if(s.status === 'agreed')
+      out.push({k:'ok-'+s.id+'-'+((s.gave?1:0)+(s.got?1:0)),
+        t:(s.dir === 'out' ? s.other.grown+' said yes' : 'Swap agreed with '+s.other.grown),
+        b:'Sort out when and where, then tick it off.', go:'swap', arg:s.id});
+    else if(s.status === 'done')
+      out.push({k:'done-'+s.id, t:'Swapped with '+s.other.grown,
+        b:s.theirs+' is on the shelf now.', go:'discover'});
+  });
+  (S.wishes||[]).forEach(function(w){
+    if(w.asked) return;
+    var h = holderOf(w.title);
+    if(h) out.push({k:'wish-'+w.title, t:h.name+' has '+w.title,
+      b:'It\u2019s on the wishlist and up for swap in your group.', go:'book', arg:w.title});
+  });
+  return out;
+}
+function unread(){
+  var seen = S.seen || [];
+  return notes().filter(function(n){ return seen.indexOf(n.k) < 0; });
+}
+function bellBtn(){
+  var n = unread().length;
+  return '<button data-go="notifs" aria-label="Notifications'+(n ? ', '+n+' new' : '')+'" style="position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:none">'
+    + ICON.bell
+    + (n ? '<span style="position:absolute;top:1px;right:-1px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--tang);border:2px solid var(--ink);color:var(--ink);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">'+(n > 9 ? '9+' : n)+'</span>' : '')
+    + '</button>';
+}
+function wormBtn(size){
+  return '<button class="wormchip" data-go="settings" aria-label="Your bookworm and settings">'
+    + worm(size, 'happy') + '</button>';
+}
+function worm(size, mood, which){
+  var w = typeof which === 'number' ? WORMS[which] : myWorm();
+  var mouth = mood === 'fed'
+    ? '<path d="M13 27 C16 31, 24 31, 27 27" stroke="#0E2E38" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    : '<path d="M12 26 C15 32, 25 32, 28 26 Z" fill="#0E2E38"/><path d="M16 27.5 l2.5 3.5 2.5 -3.5 z" fill="#FFF4E0"/>';
+  return '<svg viewBox="0 0 40 40" width="'+size+'" height="'+size+'" aria-hidden="true">'
+    + '<ellipse cx="20" cy="21" rx="17" ry="15" fill="'+w.body+'" stroke="#0E2E38" stroke-width="3"/>'
+    + '<circle cx="14" cy="17" r="5.5" fill="#FFF4E0"/><circle cx="26" cy="17" r="5.5" fill="#FFF4E0"/>'
+    + '<circle cx="15" cy="18" r="2.4" fill="#0E2E38"/><circle cx="27" cy="18" r="2.4" fill="#0E2E38"/>'
+    + mouth + w.extra + '</svg>';
+}
+
+/* ---------- opening ---------- */
+V.howitworks = function(){
+  var seen = !!S.child, i = S.how || 0;
+  var art = [HOWART0, HOWART1, HOWART2];
+  var steps = [
+    ['List your books', 'Scan the barcode or type in the name of the book you want to swap.'],
+    ['Add a wishlist', 'Add books to the wishlist and we\u2019ll tell you when someone in the group has one.'],
+    ['Make the swap', 'Offer one of yours for one of theirs. You two sort out when and where.']
+  ];
+  var dots = '';
+  for(var n = 0; n < 3; n++)
+    dots += '<span style="height:9px;width:'+(n===i?26:9)+'px;border-radius:999px;background:'+(n===i?'#FFF4E0':'#4A7A88')+'"></span>';
+  var last = i === 2;
+  return '<div class="scr" style="background:var(--petrol);color:#FFF4E0">'
+  + '<div style="padding:16px 20px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center">'
+    + '<button data-skip="1" style="font-size:15px;font-weight:800;opacity:.65;color:#FFF4E0;background:none;text-align:left;justify-self:start;min-height:44px;padding:0 4px">'+(seen?'Close':'Skip')+'</button>'
+    + '<span style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:23px;letter-spacing:.3px;justify-self:center;color:var(--tang);line-height:1.3">CHOMP</span>'
+    + '<span style="display:flex;justify-self:end">'+HOWWORM+'</span>'
+  + '</div>'
+  + '<div class="grow howpane" style="align-items:center;justify-content:center;gap:clamp(10px,2.1dvh,20px);padding-left:30px;padding-right:30px">'
+    + '<div class="howart">'+art[i]+'</div>'
+    + '<h1 class="howh">'+steps[i][0]+'</h1>'
+    + '<p class="howp">'+steps[i][1]+'</p>'
+  + '</div>'
+  + '<div style="padding:16px 22px 20px;display:flex;flex-direction:column;gap:14px">'
+    + '<div style="display:flex;justify-content:center;gap:7px">'+dots+'</div>'
+    + '<button class="btn-p" style="background:var(--tang);color:#0E2E38" data-how="'+(last?'go':'next')+'">'+(last?(seen?'GOT IT':'GET STARTED')+'':'NEXT')+'</button>'
+    + '<p class="hownote" style="visibility:'+(last && !seen ? 'visible' : 'hidden')+'">A test version. The other people in here are made up, so nothing you tap reaches them.'+' Tap Feedback any time — it comes straight to us.'+'</p>'
+  + '</div></div>';
+};
+
+/* ---------- setting up: four short steps ---------- */
+var OB = ['obName','obWorm'];
+function obDots(step){
+  var run = firstRun() ? ['obName','obWorm'] : OB;
+  var at = run.indexOf(OB[step]);
+  if(at < 0) return '';
+  return '<div style="display:flex;align-items:center;justify-content:center;gap:7px">'
+    + run.map(function(s, i){
+        var on = i === at, done = i < at;
+        return '<span style="height:9px;border-radius:999px;width:'+(on?'26px':'9px')+';background:'+(on||done?'var(--ink)':'#CBBBA0')+'"></span>';
+      }).join('')
+    + '</div>';
+}
+function searchRow(id, ph){
+  return '<div style="display:flex;gap:10px;align-items:stretch">'
+    + '<div class="fieldbox" style="flex:1;min-width:0;display:flex;align-items:center;gap:11px;background:var(--white);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:0 15px;min-height:60px">'
+      + ICON.search + '<input id="'+id+'" placeholder="'+ph+'" style="border:none;box-shadow:none;background:none;min-height:0;padding:0" autocomplete="off"></div>'
+    + '<button data-go="add" aria-label="Scan a barcode" style="flex:0 0 60px;width:60px;display:flex;align-items:center;justify-content:center;background:var(--tang);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink)">'+ICON.bar+'</button>'
+  + '</div>';
+}
+function emptyBox(line){
+  return '<div style="border:3px dashed var(--hair);border-radius:20px;text-align:center;padding:26px 18px">'
+    + '<div style="display:flex;justify-content:center;margin-bottom:10px">'+ICON.books+'</div>'
+    + '<p style="font-size:15px;font-weight:700;color:var(--dim);line-height:1.45">'+line+'</p></div>';
+}
+function obHead(step, canSkip){
+  return '<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 10px">'
+    + '<button class="back" data-back="1" aria-label="Go back">'+ICON.back+'</button>'
+    + '<span style="flex:1">'+obDots(step)+'</span>'
+    + (canSkip ? '<button data-go="'+OB[step+1]+'" style="width:44px;font-weight:800;font-size:15px;color:var(--dim)">Skip</button>' : '<span style="width:44px"></span>')
+    + '</div>';
+}
+
+
+
+V.obName = function(){
+  var yrs = ['1','2','3','4','5','6'].map(function(y){
+    return '<button class="tag" data-year="'+y+'" aria-pressed="'+(S.year===y)+'" style="min-width:48px;min-height:46px">'+y+'</button>';
+  }).join('');
+  return '<div class="scr">'
+  + obHead(2, false)
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:18px;padding-bottom:80px;overflow:auto">'
+    + '<div><h1 style="font-size:29px">What’s your name?</h1>'
+      + '<p class="sub" style="margin-top:8px">Child’s first name only. That’s all anyone else sees.</p></div>'
+    + '<input id="childname" value="'+esc(S.child)+'" placeholder="First name" autocomplete="off">'
+    + '<div><p class="eyebrow" style="margin-bottom:9px">YEAR GROUP</p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'+yrs+'</div></div>'
+    + '<div class="card" style="background:#DCEBCB;padding:14px 16px">'
+      + '<p style="font-size:14px;font-weight:800">What other people see</p>'
+      + '<p style="margin-top:6px;font-size:14px;font-weight:700;color:#2F5415;line-height:1.45">Your first name, the swap shelf and the wishlist. Not your surname, address, email or phone number.</p></div>'
+    + (firstRun()
+      ? '<button class="btn-p" style="margin-top:auto" id="obNameNext">CONTINUE</button>'
+      : '<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">'
+        + '<button class="btn-p" id="obNameNext">SAVE</button>'
+        + '<button class="btn-t" data-go="obWorm">Pick a bookworm</button></div>')
+  + '</div></div>';
+};
+
+V.obWorm = function(){
+  var picked = (S.worm && S.worm.char) || 0;
+  var grid = WORMS.map(function(w){
+    var on = w.id === picked;
+    return '<button data-worm="'+w.id+'" aria-pressed="'+on+'" style="flex:0 0 calc(33.333% - 8px);display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:3px solid '+(on?'var(--ink)':'transparent')+';border-radius:20px;background:'+(on?'var(--white)':'none')+'">'
+      + worm(64,'hungry',w.id)
+      + '<span style="font-size:12px;font-weight:800;color:'+(on?'var(--ink)':'var(--dim)')+'">'+w.name+'</span></button>';
+  }).join('');
+  var names = ['Munch','Nosh','Wiggly','Bookzilla'].map(function(n,i){
+    return '<button class="tag" data-wormname="'+n+'" style="font-family:\'Baloo 2\',sans-serif;font-size:18px;background:'+TINTS[i]+';min-height:50px;padding:0 18px">'+n+'</button>';
+  }).join('');
+  return '<div class="scr">'
+  + obHead(3, false)
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:16px;padding-bottom:80px;overflow:auto">'
+    + '<div><h1 style="font-size:29px">Pick a bookworm</h1>'
+      + '<p class="sub" style="margin-top:8px">It eats a book every time you swap one.</p></div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">'+grid+'</div>'
+    + '<input id="wname" value="'+esc((S.worm&&S.worm.name)||'')+'" placeholder="Give it a name" style="font-family:\'Baloo 2\',sans-serif;font-size:22px;font-weight:800;box-shadow:4px 4px 0 var(--ink);min-height:64px" autocomplete="off">'
+    + '<div style="display:flex;gap:9px;flex-wrap:wrap">'+names+'</div>'
+    + '<button class="btn-p" style="margin-top:auto" id="obDone">CONFIRM</button>'
+  + '</div></div>';
+};
+
+/* ---------- messages ---------- */
+V.messages = function(){
+  var threads = liveSwaps().filter(function(s){ return s.thread && s.thread.length; });
+  var rows = threads.map(function(s){
+    var last = s.thread[s.thread.length-1];
+    return '<button data-thread="'+s.id+'" class="row" style="width:100%;text-align:left;background:none">'
+      + '<span style="flex:0 0 46px;width:46px;height:46px;border-radius:999px;background:'+TINTS[s.other.name.length % TINTS.length]+';border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:18px">'+esc(s.other.grown[0])+'</span>'
+      + '<span style="flex:1;min-width:0">'
+        + '<span style="display:block;font-size:16px;font-weight:800">'+esc(s.other.grown)+'</span>'
+        + '<span style="display:block;margin-top:3px;font-size:14px;font-weight:700;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(last.who==='me'?'You: ':'')+esc(last.text)+'</span></span>'
+      + '</button>';
+  }).join('');
+  return '<div class="scr">'
+  + tabHead('Messages')
+  + '<div class="grow pad" style="display:flex;flex-direction:column;padding-top:8px;padding-bottom:78px;overflow:auto">'
+    + (rows ? rows
+      : '<div style="text-align:center;padding:24px 0">'
+        + '<div style="width:118px;height:118px;margin:0 auto 16px;border-radius:999px;background:var(--plate);display:flex;align-items:center;justify-content:center">'+worm(72,'hungry')+'</div>'
+        + '<h1 style="font-size:22px">No messages yet</h1>'
+        + '<p class="sub" style="margin-top:8px">A thread opens here when an offer is accepted.</p>'
+        + '<button class="btn-p" style="margin-top:20px" data-go="swaps">SEE YOUR SWAPS</button></div>')
+  + '</div></div>';
+};
+
+V.notifs = function(){
+  var list = notes(), seen = S.seen || [], isNew = {};
+  list.forEach(function(n){ isNew[n.k] = seen.indexOf(n.k) < 0; });
+  NOTECACHE = list;
+  S.seen = list.map(function(n){ return n.k; }); save();
+  var rows = list.map(function(n, i){
+    return '<button class="row" data-note="'+i+'" style="width:100%;text-align:left;background:none;align-items:flex-start">'
+      + '<span style="flex:0 0 10px;width:10px;height:10px;margin-top:7px;border-radius:999px;background:'+(isNew[n.k] ? 'var(--tang)' : 'transparent')+'"></span>'
+      + '<span style="flex:1;min-width:0">'
+        + '<span style="display:block;font-size:16px;font-weight:800;line-height:1.3">'+esc(n.t)+'</span>'
+        + '<span style="display:block;margin-top:3px;font-size:14px;font-weight:700;color:var(--dim);line-height:1.4">'+esc(n.b)+'</span></span>'
+      + '</button>';
+  }).join('');
+  return '<div class="scr">'
+  + '<div style="display:flex;align-items:center;gap:13px;padding:16px 20px 10px"><button class="back" data-back="1" aria-label="Go back">'+ICON.back+'</button><h1 style="font-size:28px">Notifications</h1></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;padding-top:8px;padding-bottom:78px;overflow:auto">'
+    + (rows ? rows
+      : '<div style="text-align:center;padding:24px 0">'
+        + '<div style="width:118px;height:118px;margin:0 auto 16px;border-radius:999px;background:var(--plate);display:flex;align-items:center;justify-content:center">'+worm(72,'hungry')+'</div>'
+        + '<h1 style="font-size:22px">Nothing new</h1>'
+        + '<p class="sub" style="margin-top:8px">Offers, replies and wishlist books land here.</p></div>')
+  + '</div></div>';
+};
+
+V.add = function(){
+  function opt(icon, l1, l2, flag, target){
+    return '<button data-go="'+target+'" style="display:flex;align-items:center;gap:14px;background:var(--white);border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:16px;width:100%;text-align:left">'
+      + '<span style="flex:0 0 auto">'+icon+'</span>'
+      + '<span style="flex:1;min-width:0"><span style="display:block;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:19px">'+l1+'</span>'
+      + '<span style="display:block;margin-top:2px;font-size:13px;font-weight:800;color:var(--dim)">'+l2+'</span></span></button>';
+  }
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:24px">ADD TO SWAP SHELF</h1></div>'
+  + '<div class="grow pad" style="gap:14px;display:flex;flex-direction:column;padding-bottom:24px">'
+    + '<p class="sub">Any book '+esc(S.child||'your child')+' wants to swap with someone else.</p>'
+    + opt(ICON.bar,'SCAN THE BARCODE','QUICKEST','','addscan')
+    + opt(ICON.cam,'TAKE A PHOTO','NO BARCODE? THIS','','addphoto')
+    + opt(ICON.abc,'TYPE THE NAME','IF THE BOOK ISN’T TO HAND','','addtype')
+  + '</div></div>';
+};
+
+function pickUnowned(){
+  var owned = S.shelf.map(function(b){ return b.title; });
+  for(var i=0;i<CATALOGUE.length;i++){
+    var c = CATALOGUE[i];
+    if(owned.indexOf(c.t) > -1) continue;
+    if(holderOf(c.t)) continue;
+    return c;
+  }
+  return CATALOGUE[0];
+}
+
+V.addscan = function(){ S.found = pickUnowned(); return V.addconfirm(); };
+V.addphoto = function(){ S.found = pickUnowned(); return V.addconfirm(); };
+
+V.addtype = function(){
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:24px">TYPE THE NAME</h1></div>'
+  + '<div class="grow pad" style="gap:16px;display:flex;flex-direction:column;padding-bottom:24px">'
+    + '<input id="typetitle" placeholder="What’s it called?" autocomplete="off">'
+    + '<div id="typeres" style="display:flex;flex-direction:column"></div>'
+    + '<button class="btn-s" style="margin-top:auto" id="typeunknown">Not in the list — add it anyway</button>'
+  + '</div></div>';
+};
+
+V.addconfirm = function(){
+  var c = S.found || pickUnowned();
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:24px">IS THIS THE ONE?</h1></div>'
+  + '<div class="grow pad" style="gap:18px;display:flex;flex-direction:column;padding-bottom:24px">'
+    + '<div style="display:flex;gap:16px">'
+      + '<div style="flex:0 0 108px;height:154px;border-radius:7px;background:'+TINTS[S.shelf.length % TINTS.length]+';border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:11px;display:flex;flex-direction:column;justify-content:space-between">'
+        + '<span style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:16px;line-height:1.1">'+esc(c.t)+'</span>'
+        + '<span style="font-size:11px;font-weight:800;opacity:.75">'+esc(c.a.toUpperCase())+'</span></div>'
+      + '<div style="flex:1;min-width:0">'
+        + '<h1 style="font-size:21px">'+esc(c.t)+'</h1>'
+        + '<p style="margin-top:3px;font-size:14px;font-weight:700;color:#5C4E38">'+esc(c.a)+'</p>'
+        + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">'
+          + '<span class="pill" style="background:#FFE9A8">'+c.age+'</span>'
+          + '<span class="pill" style="background:#DCEBCB">'+c.pages+'</span></div></div>'
+    + '</div>'
+    + '<div class="card" style="background:#DCEBCB;padding:13px 15px"><p style="font-size:14px;font-weight:700;color:#2F5415;line-height:1.45">Different cover to yours? That’s fine, any copy works.</p></div>'
+    + '<button class="btn-t" data-back="1">No, try again</button>'
+    + '<button class="btn-p" style="margin-top:auto" id="shelfit">PUT IT ON THE SHELF</button>'
+  + '</div></div>';
+};
+
+V.addunknown = function(){
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:24px">NEW TO US!</h1></div>'
+  + '<div class="grow pad" style="gap:16px;display:flex;flex-direction:column;padding-bottom:24px">'
+    + '<div style="display:flex;align-items:center;gap:14px">'+worm(76,'hungry')
+      + '<p class="sub" style="flex:1">The bookworm’s never seen this one. Tell us what it’s called and it goes on the shelf.</p></div>'
+    + '<input id="unkt" placeholder="What’s it called?" autocomplete="off">'
+    + '<input id="unka" placeholder="Who wrote it? (optional)" autocomplete="off">'
+    + '<button class="btn-p" style="margin-top:auto" id="unkadd">ADD IT</button>'
+    + '<p style="font-size:14px;font-weight:700;color:var(--dim2);text-align:center">It swaps like any other book.</p>'
+  + '</div></div>';
+};
+
+V.home = function(){
+  var list = mostWanted();
+
+  /* one entry: a hollow rank with the cover riding over it */
+  function card(c, i){
+    var hs = holdersOf(c.t);
+    var onWish = S.wishes.some(function(w){ return w.title === c.t; });
+    var n = i + 1;
+    return '<div class="t10" data-hunt="'+esc((c.t+' '+c.a).toLowerCase())+'">'
+      + '<span class="t10top">'
+        + '<button class="t10cov" data-cover="'+esc(c.t)+'" style="background:'+tintOf(c.t)+'">'
+          + '<span class="t10t'+(c.t.length > 17 ? ' long' : '')
+            + (Math.max.apply(null, c.t.split(' ').map(function(w){ return w.length; })) > 9 ? ' xlong' : '')+'">'+esc(c.t)+'</span>'
+          + '<span class="t10a">'+esc(c.a.toUpperCase())+'</span>'
+        + '</button>'
+        + '<span class="rank'+(n === 10 ? ' ten' : '')+'">'+n+'</span>'
+        + '<button class="t10w'+(onWish ? ' on' : '')+'" data-heart="'+esc(c.t)+'" aria-pressed="'+(onWish ? 'true' : 'false')+'" aria-label="'+(onWish ? 'On your wishlist' : 'Add to your wishlist')+'">'+HEARTS+'</button>'
+      + '</span>'
+      + '<button class="t10m" data-book="'+esc(c.t)+'">'
+        + '<span class="t10n">'+wants(c.t)+' want it</span>'
+        + '<span class="t10h" style="color:'+(hs.length ? '#2F5415' : 'var(--dim2)')+'">'
+          + (hs.length ? hs.length + (hs.length === 1 ? ' copy in the group' : ' copies in the group') : 'none in the group yet')+'</span>'
+      + '</button></div>';
+  }
+
+  return '<div class="scr">'
+  + '<div class="grow" style="padding:20px 0 86px;overflow:auto">'
+    + '<div class="pad">'
+      + '<h1 style="font-size:30px;line-height:1.1">In demand right now</h1>'
+      + '<p style="margin:8px 0 16px;font-size:15px;font-weight:700;color:#4B3F2E;line-height:1.45">The books most people in your group have on their wishlist. Tap the heart to add one to yours.</p>'
+      + '<div class="fieldbox" style="display:flex;align-items:center;gap:11px;background:var(--white);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:0 15px;min-height:56px">'
+        + ICON.search + '<input id="homeq" placeholder="Search for a book" style="border:none;box-shadow:none;background:none;min-height:0;padding:0" autocomplete="off"></div>'
+    + '</div>'
+    + '<div class="t10grid">'+list.map(card).join('')+'</div>'
+    + (S.survey ? ''
+      : '<div class="pad" style="padding-top:18px">'
+        + '<button class="card" data-go="survey" style="width:100%;text-align:left;background:var(--sky);border-width:3px">'
+          + '<p class="eyebrow">WHEN YOU\u2019RE DONE</p>'
+          + '<p style="margin-top:5px;font-size:17px;font-weight:800;line-height:1.3">Four questions about the app</p>'
+          + '<p style="margin-top:6px;font-size:14px;font-weight:700;color:#1F4A57">Takes a minute. It\u2019s the bit we actually need.</p>'
+        + '</button></div>')
+    + '<p id="homenone" class="pad" style="display:none;padding-top:6px;font-size:15px;font-weight:700;color:var(--dim)">No book here by that name. Try the Library tab for everything in the group.</p>'
+  + '</div></div>';
+};
+
+/* the plain list this replaced, kept out of the way */
+var homeListOld = function(){
+  var list = mostWanted();
+  var rows = list.map(function(c, i){
+    var hs = holdersOf(c.t);
+    var onWish = S.wishes.some(function(w){ return w.title === c.t; });
+    return '<button class="row" data-book="'+esc(c.t)+'" style="width:100%;text-align:left;background:none;gap:13px;align-items:center">'
+      + '<span style="flex:0 0 26px;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:19px;color:var(--dim2);letter-spacing:0">'+(i + 1)+'</span>'
+      + '<span style="flex:0 0 42px;height:58px;border-radius:5px;background:'+tintOf(c.t)+';border:2px solid var(--ink)"></span>'
+      + '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">'
+        + '<span style="font-size:16px;font-weight:800;line-height:1.2">'+esc(c.t)+'</span>'
+        + '<span style="font-size:13px;font-weight:700;color:var(--dim)">'+esc(c.a)+'</span>'
+        + '<span style="font-size:12.5px;font-weight:800;color:'+(hs.length ? '#2F5415' : 'var(--dim2)')+'">'
+          + wants(c.t)+' want it \u00b7 '+(hs.length ? hs.length + (hs.length === 1 ? ' copy here' : ' copies here') : 'none here yet')+'</span>'
+      + '</span>'
+      + (onWish ? '<span class="pill" style="flex:0 0 auto;background:var(--butter);display:flex;align-items:center;gap:5px">'+ICON.heart+'</span>' : '')
+      + '</button>';
+  }).join('');
+  return '<div class="scr">'
+  + '<div class="grow pad" style="padding-top:20px;padding-bottom:86px;overflow:auto">'
+    + '<h1 style="font-size:30px;line-height:1.1">Most wanted in your group</h1>'
+    + '<p style="margin:8px 0 18px;font-size:15px;font-weight:700;color:#4B3F2E;line-height:1.45">The ten books people here are hoping for. Swipe along, tap one to see who has a copy.</p>'
+    + rows
+  + '</div></div>';
+};
+
+V.discover = function(){
+  var rows = S.shelf.map(function(b, i){
+    var out = liveSwaps().some(function(x){ return x.mine === b.title && x.status !== 'declined'; });
+    return '<div class="row">'
+      + '<button data-mybook="'+i+'" style="display:flex;gap:13px;align-items:center;flex:1;min-width:0;text-align:left;background:none">'
+        + '<span class="cov" style="background:'+b.tint+'"></span>'
+        + '<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:800">'+esc(b.title)+'</span>'
+        + '<span style="display:block;margin-top:3px;font-size:13px;font-weight:700;color:'+(out ? '#2F5415' : 'var(--dim)')+'">'
+          + (out ? 'Promised in a swap' : esc(b.author||''))+'</span></span></button>'
+      + (out ? '' : '<button data-unshelf="'+i+'" aria-label="Remove '+esc(b.title)+'" style="flex:0 0 auto;width:40px;height:40px;border-radius:999px;border:2px solid var(--ink);background:var(--white);font-weight:800;font-size:18px">\u00d7</button>')
+      + '</div>';
+  }).join('');
+  return '<div class="scr">'
+  + tabHead('Your library')
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:16px;padding-bottom:86px;overflow:auto">'
+    + '<p style="font-size:15px;font-weight:700;color:#4B3F2E;line-height:1.45;margin-top:-4px">Books you\u2019re happy to swap. Other people in your group send you offers for these.</p>'
+    + searchRow('obq', 'Search by title')
+    + '<div id="obres"></div>'
+    + (rows ? '<div><p class="eyebrow" style="margin-bottom:4px">IN YOUR LIBRARY \u00b7 '+S.shelf.length+'</p>'+rows+'</div>'
+            : emptyBox('No books yet. Search by title or scan the barcode.'))
+  + '</div></div>';
+};
+
+/* ---------- offers: the thing you send, receive and look back on ---------- */
+function liveSwaps(){ if(!S.swaps) S.swaps = []; return S.swaps; }
+function swapById(id){ var a = liveSwaps(); for(var i=0;i<a.length;i++) if(a[i].id === id) return a[i]; return null; }
+function openSwaps(dir){ return liveSwaps().filter(function(s){ return s.dir === dir && (s.status === 'pending' || s.status === 'agreed'); }); }
+function pastSwaps(){ return liveSwaps().filter(function(s){ return s.status === 'done' || s.status === 'declined'; }); }
+function needsYou(){
+  return liveSwaps().filter(function(s){
+    if(s.status === 'pending' && s.dir === 'in') return true;
+    if(s.status === 'agreed') return true;
+    return false;
+  });
+}
+
+V.swaps = function(){
+  var tab = S.swapTab || 'in';
+  var list = tab === 'history' ? pastSwaps() : openSwaps(tab);
+  var counts = {in: openSwaps('in').length, out: openSwaps('out').length};
+
+  var tabs = [['in','Received',counts.in],['out','Sent',counts.out],['history','History',null]].map(function(t){
+    var on = tab === t[0];
+    return '<button data-swaptab="'+t[0]+'" style="flex:1;min-height:52px;margin-bottom:-3px;font-weight:800;font-size:15px;background:none;border:none;border-bottom:3px solid '+(on?'var(--ink)':'transparent')+';color:'+(on?'var(--ink)':'var(--dim)')+'">'
+      + t[1] + (t[2] ? ' <span style="display:inline-block;min-width:22px;padding:1px 6px;border-radius:999px;background:var(--tang);color:var(--ink);font-size:12px">'+t[2]+'</span>' : '')
+      + '</button>';
+  }).join('');
+
+  function card(s){
+    var yours = s.dir === 'out' ? s.mine : s.mine;
+    var theirs = s.theirs;
+    var line, action = '';
+    if(s.status === 'pending' && s.dir === 'in'){
+      line = esc(s.other.name) + ' asked for ' + esc(yours);
+      action = '<div style="display:flex;gap:9px;margin-top:13px;align-items:center">'
+        + '<button class="btn-p" data-accept="'+s.id+'" style="flex:1;min-height:52px;font-size:17px">Yes, swap</button>'
+        + '<button data-decline="'+s.id+'" style="flex:0 0 auto;padding:0 14px;min-height:48px;font-weight:800;font-size:15px;color:var(--dim);text-decoration:underline">No thanks</button></div>';
+    } else if(s.status === 'pending'){
+      line = 'Waiting on ' + esc(s.other.grown);
+    } else if(s.status === 'agreed'){
+      var done = (s.gave?1:0) + (s.got?1:0);
+      line = done === 0 ? 'Agreed — nothing has moved yet'
+           : done === 1 ? 'Half done — one book still to move'
+           : 'Both books have moved';
+      action = '<div style="display:flex;gap:9px;margin-top:13px">'
+        + '<button class="btn-p" data-hand-open="'+s.id+'" style="flex:1;min-height:52px;font-size:17px;background:'+(done?'var(--butter)':'var(--lime)')+'">'+(done?'Tick off the rest':'Did it happen?')+'</button>'
+        + '<button data-thread="'+s.id+'" style="flex:0 0 auto;width:52px;min-height:52px;background:var(--white);border:3px solid var(--ink);border-radius:999px" aria-label="Messages">'+ICON.chat+'</button></div>';
+    } else {
+      line = s.status === 'done' ? 'Swapped' : 'Didn’t happen';
+    }
+    function face(title, cap, tint){
+      return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px">'
+        + '<div style="width:100%;max-width:108px;aspect-ratio:3/4;border-radius:7px;background:'+tint+';border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px;display:flex;align-items:flex-start">'
+          + '<span style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:14px;line-height:1.15">'+esc(title)+'</span></div>'
+        + '<p class="eyebrow" style="font-size:11px;text-align:center">'+cap+'</p>'
+      + '</div>';
+    }
+    return '<div class="card" style="padding:16px">'
+      + '<div style="display:flex;align-items:center;gap:10px">'
+        + '<span style="flex:0 0 34px;height:34px;border-radius:999px;background:'+tintOf(s.other.name)+';border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:15px">'+esc(s.other.grown[0])+'</span>'
+        + '<p style="flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--dim)"><span style="color:var(--ink);font-weight:800;font-size:15px">'+esc(s.other.grown)+'</span> · '+esc(s.other.rel)+'</p></div>'
+      + '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 6px">'
+        + face(yours, 'YOURS', TINTS[yours.length % TINTS.length])
+        + '<span style="flex:0 0 42px;height:42px;margin-bottom:28px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--paper);border:3px solid var(--ink)">'+ICON.swap+'</span>'
+        + face(theirs, esc(s.other.name).toUpperCase()+'\u2019S', TINTS[(theirs.length+2) % TINTS.length])
+      + '</div>'
+      + '<p style="margin-top:14px;font-size:14px;font-weight:800;text-align:center;color:'+(s.status==='agreed'?'#C44A0F':'var(--dim)')+'">'+line+'</p>'
+      + action + '</div>';
+  }
+
+  /* where you are in the swap, borrowed from the apps that do this well */
+  function howto(){
+    var hasBook = S.shelf.length > 0;
+    var hasOffer = liveSwaps().length > 0;
+    var steps = [
+      ['Put a book up', hasBook, 'Something of theirs someone else might want.'],
+      ['Send an offer', hasOffer, 'Find a book you want and offer one of yours for it.'],
+      ['Arrange the handover', liveSwaps().some(function(x){ return x.gave || x.got || x.status === 'done'; }),
+        'Agree when and where. The books change hands in person.']
+    ];
+    var nextAt = steps.findIndex(function(s){ return !s[1]; });
+    return '<div class="card" style="padding:18px">'
+      + '<p style="font-size:17px;font-weight:800;margin-bottom:14px">How a swap works</p>'
+      + steps.map(function(st, i){
+          var done = st[1], next = i === nextAt;
+          return '<div style="display:flex;gap:13px;'+(i<2?'padding-bottom:14px':'')+'">'
+            + '<div style="flex:0 0 32px;display:flex;flex-direction:column;align-items:center">'
+              + '<span style="width:32px;height:32px;border-radius:999px;background:'+(done?'var(--lime)':next?'var(--butter)':'var(--white)')+';border:3px solid '+(done||next?'var(--ink)':'#CBBBA0')+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">'+(done?'✓':(i+1))+'</span>'
+              + (i<2 ? '<span style="flex:1;width:3px;background:'+(done?'var(--lime)':'var(--hair)')+';margin-top:4px"></span>' : '')
+            + '</div>'
+            + '<div style="flex:1;min-width:0;padding-top:4px">'
+              + '<p style="font-size:16px;font-weight:800;color:'+(done?'var(--dim)':'var(--ink)')+'">'+st[0]
+                + (next ? ' <span class="pill" style="background:var(--butter);border:none;font-size:11px;padding:3px 8px">NEXT</span>' : '') + '</p>'
+              + (next ? '<p style="margin-top:4px;font-size:14px;font-weight:700;color:var(--dim);line-height:1.4">'+st[2]+'</p>' : '')
+            + '</div></div>';
+        }).join('')
+      + '<button class="btn-p" data-go="home" style="margin-top:16px">'+ICON.search+' FIND A BOOK</button>'
+      + '</div>';
+  }
+
+  var emptyIcon = {
+    in: '<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#FFF4E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v15" stroke="#8FD14F"/><path d="M17 15l7 7 7-7" stroke="#8FD14F"/><path d="M8 28v9a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-9h-9l-3 5H20l-3-5z"/></svg>',
+    out: '<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#FFF4E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 21V6" stroke="#FFD23F"/><path d="M17 13l7-7 7 7" stroke="#FFD23F"/><path d="M8 28v9a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-9h-9l-3 5H20l-3-5z"/></svg>',
+    history: '<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#FFF4E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4" stroke="#FFD23F"/><path d="M9 13v6h6" stroke="#FFF4E0"/></svg>'
+  }[tab];
+  var empty = {
+    in: ['No offers yet', 'When someone else wants one of your books, it lands here.'],
+    out: ['You haven’t asked for anything yet', 'Find a book in the group and offer one of yours for it.'],
+    history: ['Nothing finished yet', 'Swaps you complete or call off end up here.']
+  }[tab];
+
+  return '<div class="scr">'
+  + tabHead('Swaps')
+  + '<div style="display:flex;border-bottom:3px solid var(--hair);padding:0 10px">'+tabs+'</div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:14px;padding-top:18px;padding-bottom:78px;overflow:auto">'
+    + (list.length
+        ? list.map(card).join('')
+        : '<div style="text-align:center;padding:10px 0 4px">'
+          + '<div style="width:118px;height:118px;margin:0 auto 16px;border-radius:999px;background:var(--plate);display:flex;align-items:center;justify-content:center">'+emptyIcon+'</div>'
+          + '<h1 style="font-size:22px">'+empty[0]+'</h1>'
+          + '<p class="sub" style="margin-top:8px">'+empty[1]+'</p></div>'
+          + (liveSwaps().length ? '' : howto()))
+    + upForSwap()
+  + '</div></div>';
+};
+
+/* what the group has going spare: the next thing to do from the Swaps tab */
+function upForSwap(){
+  var seen = {}, list = [];
+  OTHERS.forEach(function(o){ o.has.forEach(function(t){
+    if(seen[t] || S.wishes.some(function(w){ return w.title === t; })) return;
+    seen[t] = 1; list.push({t:t, who:o.name});
+  }); });
+  list = list.slice(0, 6);
+  if(!list.length) return '';
+  return '<div style="margin-top:8px"><p class="eyebrow" style="margin-bottom:4px">UP FOR SWAP RIGHT NOW</p>'
+    + list.map(function(x){
+        return '<div class="row"><button data-book="'+esc(x.t)+'" style="display:flex;gap:13px;align-items:center;flex:1;min-width:0;text-align:left;background:none">'
+          + '<span class="cov" style="background:'+tintOf(x.t)+'"></span>'
+          + '<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:800">'+esc(x.t)+'</span>'
+          + '<span style="display:block;margin-top:3px;font-size:12px;font-weight:800;color:#2F5415">'+esc(x.who).toUpperCase()+' HAS IT</span></span></button>'
+          + '<button data-wish="'+esc(x.t)+'" aria-label="Add '+esc(x.t)+' to the wishlist" style="flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--butter);border:3px solid var(--ink);border-radius:999px;padding:0 14px;min-height:44px;font-weight:800;font-size:14px">'+ICON.heart+' Want</button>'
+        + '</div>';
+      }).join('')
+  + '</div>';
+}
+
+V.books = function(){
+  /* books in the group nobody has claimed, used by the Swaps tab too */
+  var cards = S.wishes.map(function(w, i){
+    var hs = holdersOf(w.title);
+    var ready = hs.length > 0;
+    var c = cat(w.title) || {a:''};
+    return '<div class="wsh'+(ready ? ' ready' : '')+'">'
+      + '<span class="wshtop">'
+        + '<button class="wshcov" data-book="'+esc(w.title)+'" style="background:'+(w.tint || tintOf(w.title))+'">'
+          + '<span class="wsht'+(w.title.length > 17 ? ' long' : '')
+            + (Math.max.apply(null, w.title.split(' ').map(function(x){ return x.length; })) > 9 ? ' xlong' : '')+'">'+esc(w.title)+'</span>'
+          + '<span class="wsha">'+esc((c.a || '').toUpperCase())+'</span>'
+          + (ready ? '<span class="shine"></span>' : '')
+        + '</button>'
+        + '<button class="wshx" data-unwish="'+i+'" aria-label="Take '+esc(w.title)+' off the wishlist">\u00d7</button>'
+      + '</span>'
+      + (ready
+        ? '<span class="wshtag"><span class="spark">'+SPARK+'</span>'+(hs.length > 1 ? hs.length+' people have it' : esc(hs[0].name)+' has it')+'</span>'
+        : '<span class="wshtag off">Keeping an eye out</span>')
+      + (ready && !w.asked ? '<button class="wshask" data-ask="'+esc(w.title)+'">ASK FOR IT</button>'
+        : w.asked ? '<span class="wshtag off">Asked \u2014 waiting to hear</span>' : '')
+    + '</div>';
+  }).join('');
+
+  return '<div class="scr">'
+  + tabHead('Wishlist')
+  + '<div class="grow" style="display:flex;flex-direction:column;gap:16px;padding:0 0 86px;overflow:auto">'
+    + '<div class="pad" style="display:flex;flex-direction:column;gap:14px">'
+      + '<p style="font-size:15px;font-weight:700;color:#4B3F2E;line-height:1.45;margin-top:-6px">The books you\u2019d love to get your hands on. We\u2019ll tell you the moment one turns up in your group.</p>'
+      + searchRow('wishq', 'Search for a book')
+      + '<div id="wishres"></div>'
+    + '</div>'
+    + (cards ? '<div class="wshgrid">'+cards+'</div>'
+             : '<div class="pad">'+emptyBox('Nothing on the wishlist yet. Search above, or add one from Home.')+'</div>')
+  + '</div></div>';
+};
+
+V.addwish = function(){
+  var have = S.wishes.map(function(w){ return w.title; });
+  var offers = [];
+  OTHERS.forEach(function(o){ o.has.forEach(function(t){ if(have.indexOf(t) === -1) offers.push({t:t,o:o}); }); });
+  var rows = offers.map(function(x){
+    return '<div class="row">'
+      + '<button data-book="'+esc(x.t)+'" style="display:flex;gap:13px;align-items:center;flex:1;min-width:0;text-align:left;background:none">'
+        + '<span class="cov" style="background:'+TINTS[x.t.length % TINTS.length]+'"></span>'
+        + '<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:800">'+esc(x.t)+'</span>'
+        + '<span style="display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--dim)">'+esc(x.o.name)+' has it</span></span></button>'
+      + '<button data-wish="'+esc(x.t)+'" aria-label="Add to wishlist" style="flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--butter);border:3px solid var(--ink);border-radius:999px;padding:0 13px;min-height:42px;font-weight:800;font-size:14px">'+ICON.heart+' Want</button>'
+      + '</div>';
+  }).join('');
+
+  /* once a wish is on the list and someone has it, the ask belongs here, not two screens away */
+  var askable = S.wishes.filter(function(w){ return !w.asked && holderOf(w.title); });
+  var askRows = askable.map(function(w){
+    var h = holderOf(w.title);
+    return '<div class="row">'
+      + '<span class="cov" style="background:'+w.tint+'"></span>'
+      + '<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:800">'+esc(w.title)+'</span>'
+      + '<span style="display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--dim)">'+esc(h.name)+' has a copy up for swap</span></span>'
+      + '<button data-ask="'+esc(w.title)+'" style="flex:0 0 auto;background:var(--tang);border:3px solid var(--ink);border-radius:999px;padding:0 16px;min-height:42px;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:15px">ASK</button>'
+      + '</div>';
+  }).join('');
+  var askBlock = askRows
+    ? '<div><p class="eyebrow" style="margin-bottom:4px">READY TO ASK FOR</p>'+askRows+'</div>'
+    : '';
+  if(!rows) rows = '<p style="padding:14px 0;border-top:2px solid var(--hair);font-size:15px;font-weight:700;color:var(--dim)">You’ve added everything that’s up for swap.</p>';
+
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:24px">ADD TO WISHLIST</h1></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:18px;padding-bottom:78px;overflow:auto">'
+    + '<p class="sub">Books '+esc(S.child||'your child')+' would like to read. We’ll tell you when someone in the group has one.</p>'
+    + '<div style="display:flex;align-items:center;gap:11px;background:var(--white);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:0 15px;min-height:60px">'
+      + ICON.search + '<input id="wishq" placeholder="Search for a book" style="border:none;box-shadow:none;background:none;min-height:0;padding:0" autocomplete="off"></div>'
+    + '<div id="wishres"></div>'
+    + askBlock
+    + '<div><p class="eyebrow" style="margin-bottom:4px">UP FOR SWAP IN THE GROUP</p>'+rows+'</div>'
+  + '</div></div>';
+};
+
+V.book = function(){
+  var c = cat(S.arg) || CATALOGUE[0];
+  var hs = holdersOf(c.t);
+  var onWish = S.wishes.some(function(w){ return w.title === c.t; });
+  var onShelf = S.shelf.some(function(b){ return b.title === c.t; });
+  var asked = S.wishes.some(function(w){ return w.title === c.t && w.asked; });
+  var mine = S.shelf.filter(function(b){ return b.status === 'up'; });
+
+  function person(h){
+    var n = h.has.length;
+    return '<div class="card" style="padding:0;overflow:hidden">'
+      + '<div style="display:flex;align-items:center;gap:13px;padding:14px 16px">'
+        + '<span style="flex:0 0 46px;height:46px;border-radius:999px;background:'+tintOf(h.name)+';border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:19px">'+esc(h.name[0])+'</span>'
+        + '<div style="flex:1;min-width:0">'
+          + '<p style="font-size:17px;font-weight:800">'+esc(h.name)+'</p>'
+          + '<p style="font-size:14px;font-weight:700;color:var(--dim)">'+esc(h.rel)+' \u00b7 '+n+(n === 1 ? ' book' : ' books')+' up for swap</p>'
+        + '</div></div>'
+      + '<div style="border-top:3px solid var(--hair);padding:12px 16px">'
+        + (asked
+          ? '<p style="font-size:15px;font-weight:800;color:#2F5415">Asked \u2014 waiting on '+esc(h.grown)+'</p>'
+          : '<button data-ask="'+esc(c.t)+'" data-from="'+esc(h.name)+'" style="width:100%;background:var(--tang);border:3px solid var(--ink);border-radius:999px;min-height:50px;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:16px">MAKE AN OFFER '+ICON.swap+'</button>')
+      + '</div></div>';
+  }
+
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:21px">Book</h1></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:18px;padding-bottom:86px;overflow:auto">'
+    + '<div style="display:flex;gap:16px">'
+      + '<div style="flex:0 0 106px;height:150px;border-radius:7px;background:'+tintOf(c.t)+';border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:11px;display:flex;flex-direction:column;justify-content:space-between">'
+        + '<span style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:15px;line-height:1.1">'+esc(c.t)+'</span>'
+        + '<span style="font-size:11px;font-weight:800;opacity:.75">'+esc(c.a.toUpperCase())+'</span></div>'
+      + '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:9px">'
+        + '<div><h1 style="font-size:21px">'+esc(c.t)+'</h1>'
+          + '<p style="margin-top:3px;font-size:14px;font-weight:700;color:#5C4E38">'+esc(c.a)+'</p></div>'
+        + (onShelf
+          ? '<span class="pill" style="background:#DCEBCB;color:#2F5415;align-self:flex-start">In your library</span>'
+          : '<button class="btn-o" data-shelf="'+esc(c.t)+'">'+ICON.plus+' Add to my library</button>')
+        + (onWish
+          ? '<span class="pill" style="background:#FFE9A8;align-self:flex-start">On your wishlist</span>'
+          : '<button class="btn-o" data-wish="'+esc(c.t)+'">'+ICON.heart+' Add to my wishlist</button>')
+      + '</div></div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:6px">'
+      + '<span class="pill" style="background:#FFE9A8">'+c.age+'</span>'
+      + '<span class="pill" style="background:#DCEBCB">'+c.pages+'</span>'
+      + '<span class="pill" style="background:#F2E4FF">'+wants(c.t)+' people want it</span></div>'
+    + '<div><p class="eyebrow" style="margin-bottom:8px">WHAT IT\u2019S ABOUT, IN A KID\u2019S WORDS</p>'
+      + '<p style="font-size:17px;font-weight:700;color:#4B3F2E;line-height:1.5">'+esc(c.kid)+'</p></div>'
+    + (hs.length
+      ? '<div>'
+        + '<h2 style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:21px">Who you can swap with</h2>'
+        + '<p style="margin-top:4px;font-size:15px;font-weight:700;color:var(--dim)">'
+          + (mine.length ? 'Offer one of your books to get this one.' : 'Put one of your books up and you can offer it for this one.')+'</p>'
+        + '<p class="eyebrow" style="margin:14px 0 8px">'+hs.length+(hs.length === 1 ? ' COPY' : ' COPIES')+' IN YOUR GROUP</p>'
+        + '<div style="display:flex;flex-direction:column;gap:12px">'+hs.map(person).join('')+'</div></div>'
+      : '<div class="card"><p style="font-size:15px;font-weight:700;color:var(--dim)">Nobody in the group has this one up for swap yet. Put it on the wishlist and we\u2019ll tell you when someone does.</p></div>')
+  + '</div></div>';
+};
+
+V.mybook = function(){
+  var b = S.shelf[S.arg] || S.shelf[0];
+  if(!b) return V.books();
+  return '<div class="scr">'
+  + '<div class="hdr" style="justify-content:space-between"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + (b.status === 'promised' ? '<span class="pill" style="background:#FFE9A8;border-color:#C9A227;color:#6B4B00">PROMISED TO '+esc(b.promisedTo).toUpperCase()+'</span>' : '')
+  + '</div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:18px;padding-bottom:24px">'
+    + '<div style="display:flex;gap:16px">'
+      + '<div style="flex:0 0 106px;height:150px;border-radius:7px;background:'+b.tint+';border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:11px">'
+        + '<span style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:15px;line-height:1.1">'+esc(b.title)+'</span></div>'
+      + '<div style="flex:1;min-width:0"><h1 style="font-size:21px">'+esc(b.title)+'</h1>'
+        + '<p style="margin-top:3px;font-size:14px;font-weight:700;color:#5C4E38">'+esc(b.author||'Author unknown')+'</p></div></div>'
+    + '<div class="card" style="padding:14px 16px">'
+      + '<p class="eyebrow" style="margin-bottom:12px">WHO’S HAD IT BEFORE</p>'
+      + (b.from ? '<div style="display:flex;align-items:center;gap:13px;padding-bottom:11px"><span style="flex:0 0 42px;width:42px;height:42px;border-radius:999px;border:3px dashed var(--tang);display:flex;align-items:center;justify-content:center;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:12px;color:#C44A0F">WAS</span><span style="font-size:16px;font-weight:800">'+esc(b.from)+'</span></div>' : '')
+      + '<div style="display:flex;align-items:center;gap:13px'+(b.from?';padding-top:11px;border-top:2px solid var(--hair)':'')+'"><span style="flex:0 0 42px;width:42px;height:42px;border-radius:999px;background:var(--butter);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:12px">NOW</span>'
+      + '<span style="font-size:16px;font-weight:800">'+esc(S.child||'your child')+(b.from?'':' \u2014 first owner we know of')+'</span></div></div>'
+    + '<button class="btn-s" style="margin-top:auto" id="offshelf">Take it off the swap shelf</button>'
+  + '</div></div>';
+};
+
+V.swap = function(){
+  var sw = swapById(S.arg) || openSwaps('out')[0] || openSwaps('in')[0];
+  if(!sw) return V.swaps();
+  var msgs = sw.thread.map(function(m){
+    var mine = m.who === 'me';
+    return '<div style="display:flex;'+(mine?'justify-content:flex-end':'')+'">'
+      + '<p style="max-width:84%;font-size:15px;font-weight:700;line-height:1.45;padding:12px 14px;border:3px solid var(--ink);border-radius:18px;background:'+(mine?'var(--butter)':'var(--white)')+'">'+esc(m.text)+'</p></div>';
+  }).join('');
+  var chips = ['Perfect, thanks!','Next week is better','Where’s easiest for you?'].map(function(c){
+    return '<button class="tag" data-reply="'+esc(c)+'" data-on="'+sw.id+'" style="flex:0 0 auto;white-space:nowrap">'+esc(c)+'</button>';
+  }).join('');
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Go back">'+ICON.back+'</button>'
+    + '<div><h1 style="font-size:20px">'+esc(sw.other.grown)+'</h1>'
+    + '<p style="font-size:13px;font-weight:700;color:var(--dim)">'+esc(sw.other.rel)+'</p></div></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:14px;padding-bottom:14px;overflow:auto">'
+    + '<div class="card" style="padding:13px 15px;background:#DCEBCB;border-color:var(--ink)">'
+      + '<p style="font-size:14px;font-weight:800;color:#2F5415">'+esc(sw.theirs)+' → '+esc(S.child||'us')+' · '+esc(sw.mine)+' → '+esc(sw.other.name)+'</p></div>'
+    + msgs
+    + (sw.status === 'agreed'
+      ? '<button class="btn-p" data-hand-open="'+sw.id+'" style="margin-top:auto">DID IT HAPPEN?</button>'
+      : '')
+  + '</div>'
+  + '<div style="flex:0 0 auto;border-top:3px solid var(--hair);background:var(--paper);padding:12px 0 14px">'
+    + '<div style="display:flex;gap:8px;overflow-x:auto;padding:0 20px 11px">'+chips
+      + '<span style="flex:0 0 112px"></span></div>'
+    + '<div style="display:flex;gap:9px;align-items:center;padding:0 20px">'
+      + '<input id="msgtext" placeholder="Write a message" aria-label="Write a message" style="flex:1;min-width:0;min-height:52px;border-radius:999px;font-size:16px;padding:0 18px" autocomplete="off">'
+      + '<button id="msgsend" data-on="'+sw.id+'" aria-label="Send" style="flex:0 0 52px;width:52px;height:52px;border-radius:999px;background:var(--lime);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center">'
+        + '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12l16-7-7 16-2-7-7-2z" fill="none" stroke="#0E2E38" stroke-width="2.4" stroke-linejoin="round"/></svg>'
+      + '</button></div>'
+  + '</div></div>';
+};
+
+V.didithappen = function(){
+  var sw = swapById(S.arg) || openSwaps('out')[0] || openSwaps('in')[0];
+  if(!sw) return V.swaps();
+  function line(done, tint, title, caption, key){
+    return '<button data-hand="'+key+'" data-on="'+sw.id+'" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:'+(done?'#DCEBCB':'var(--white)')+';border:3px solid var(--ink);border-radius:20px;padding:13px 15px">'
+      + '<span style="flex:0 0 46px;width:46px;height:64px;border-radius:4px;background:'+tint+';border:2px solid var(--ink)"></span>'
+      + '<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:800;line-height:1.3">'+title+'</span>'
+      + '<span style="display:block;margin-top:3px;font-size:13px;font-weight:800;color:'+(done?'#2F5415':'var(--dim)')+'">'+caption+'</span></span>'
+      + '<span style="flex:0 0 auto">'+(done
+          ? '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#8FD14F" stroke="#0E2E38" stroke-width="2.4"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#0E2E38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#C9BBA2" stroke-width="2.4"/></svg>')+'</span></button>';
+  }
+  var both = sw.gave && sw.got, kid = esc(S.child||'your child');
+  return '<div class="scr" style="background:var(--butter)">'
+  + '<div style="padding:14px 20px 0"><button class="back" data-back="1" aria-label="Go back">'+ICON.back+'</button></div>'
+  + '<div class="pad" style="padding-top:16px;padding-bottom:20px">'
+    + '<h1 style="font-size:30px">Have the books changed hands?</h1>'
+    + '<p style="margin-top:10px;font-size:16px;font-weight:700;color:#6B4B00;line-height:1.5">They often go one at a time. Tick whichever has happened.</p></div>'
+  + '<div class="grow" style="background:var(--paper);border-radius:34px 34px 0 0;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px">'
+    + line(sw.gave, 'var(--butter)', kid+' gave '+esc(sw.mine), 'TO '+esc(sw.other.name).toUpperCase(), 'gave')
+    + line(sw.got, 'var(--gum)', kid+' got '+esc(sw.theirs), 'FROM '+esc(sw.other.name).toUpperCase(), 'got')
+    + (both
+      ? '<button class="btn-p" data-done="'+sw.id+'" style="margin-top:8px">'+ICON.tick+' THAT’S BOTH</button>'
+      : '<button class="btn-p" data-half="'+sw.id+'" style="margin-top:8px;background:'+((sw.gave||sw.got)?'var(--lime)':'#E7DCC6')+'">'+((sw.gave||sw.got)?'SAVE THAT FOR NOW':'NOTHING YET')+'</button>')
+    + '<button class="btn-t" data-calloff="'+sw.id+'" style="margin-top:auto">It’s not going to happen</button>'
+  + '</div></div>';
+};
+
+V.swapped = function(){
+  var sw = swapById(S.arg) || pastSwaps()[pastSwaps().length-1];
+  var n = pastSwaps().filter(function(x){ return x.status === 'done'; }).length;
+  return '<div class="scr" style="background:var(--lime)">'
+  + '<div style="padding:14px 20px 0"><button class="back" data-go="swaps" aria-label="Go back">'+ICON.back+'</button></div>'
+  + '<div class="pad" style="padding-top:8px;padding-bottom:18px;text-align:center">'
+    + '<h1 style="font-size:40px">SWAPPED!</h1>'
+    + '<div style="margin:12px 0 4px">'+worm(104,'fed')+'</div>'
+    + '<p style="font-size:17px;font-weight:800">'+n+' book'+(n===1?'':'s')+' swapped so far</p></div>'
+  + '<div class="grow" style="background:var(--paper);border-radius:34px 34px 0 0;padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px">'
+    + (sw ? '<div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:14px">'
+      + '<div style="flex:1"><p class="eyebrow" style="font-size:11px">WENT TO '+esc(sw.other.name).toUpperCase()+'</p><p style="margin-top:4px;font-size:15px;font-weight:800">'+esc(sw.mine)+'</p></div>'
+      + '<div style="flex:1"><p class="eyebrow" style="font-size:11px">ON THE SHELF NOW</p><p style="margin-top:4px;font-size:15px;font-weight:800">'+esc(sw.theirs)+'</p></div></div>' : '')
+    + '<div class="card" style="background:var(--butter);padding:16px;text-align:center">'
+      + '<p style="font-family:\'Baloo 2\',sans-serif;font-weight:800;font-size:34px">£'+S.saved+'</p>'
+      + '<p style="font-size:14px;font-weight:800;color:#6B4B00">not spent so far</p></div>'
+    + '<button class="btn-p" style="margin-top:auto" data-go="home">FIND THE NEXT ONE</button>'
+  + '</div></div>';
+};
+
+/* ---------- questionnaire ---------- */
+var QS = [
+  {k:'use', q:'Would you actually use this?', opts:['Yes','Maybe','No']},
+  {k:'giveup', q:'What nearly made you give up?', free:true, ph:'The bit that annoyed you, confused you or felt like work'},
+  {k:'best', q:'What was the best bit?', free:true, ph:'Anything you liked, however small'},
+  {k:'pay', q:'If the basics stayed free, would you pay a few pounds a year for extras?', opts:['Yes','Maybe','No']}
+];
+V.settings = function(){
+  function row(label, value, id, goes){
+    return '<button '+(id?'id="'+id+'" ':'')+(goes?'data-go="'+goes+'" ':'')+'class="row" style="width:100%;text-align:left;background:none">'
+      + '<span style="flex:1;min-width:0;font-size:16px;font-weight:800">'+label+'</span>'
+      + '<span style="flex:0 0 auto;font-size:15px;font-weight:700;color:var(--dim)">'+value+'</span></button>';
+  }
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Go back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:25px">SETTINGS</h1></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;padding-bottom:78px;overflow:auto">'
+    + row('Child’s name', esc(S.child||'Not set'), '', 'obName')
+    + row('Bookworm', esc((S.worm && S.worm.name) || 'Not named'), '', 'obWorm')
+    + row('Year group', esc(S.year))
+    + row('Group', GROUP)
+    + row('Notifications', S.notif === 'on' ? 'On' : 'Off', 'setnotif')
+    + row('Your notes', stuckRows().length ? stuckRows().length + ' to send' : (bundleCount() ? 'All sent' : 'None yet'), '', 'inbox')
+    + '<button data-go="howitworks" class="row" style="width:100%;text-align:left;background:none">'
+      + '<span style="flex:1;min-width:0;font-size:16px;font-weight:800">How it works</span>'
+      + '<span style="flex:0 0 auto;font-weight:800;color:var(--tang)">Read</span></button>'
+    + '<div style="margin-top:26px;display:flex;flex-direction:column;gap:10px">'
+      + '<button class="btn-s" id="leavegroup">Leave this group</button>'
+      + '<button class="btn-s" id="wipeall" style="border-color:#B3261E;color:#B3261E">Delete everything</button>'
+      + '<p style="font-size:13px;font-weight:700;color:var(--dim2);line-height:1.5">Deleting removes the books, the wishlist and your child’s first name from this phone.</p>'
+    + '</div>'
+  + '</div></div>';
+};
+
+V.survey = function(){
+  var a = S.survey || {};
+  var body = QS.map(function(q, i){
+    var inner = q.free
+      ? '<textarea data-q="'+q.k+'" placeholder="'+esc(q.ph)+'">'+esc(a[q.k]||'')+'</textarea>'
+      : '<div style="display:flex;gap:8px;flex-wrap:wrap">'+q.opts.map(function(o){
+          return '<button class="tag" data-pick="'+q.k+'" data-val="'+esc(o)+'" aria-pressed="'+(a[q.k]===o)+'">'+esc(o)+'</button>';
+        }).join('')+'</div>';
+    return '<div><p style="font-size:17px;font-weight:800;margin-bottom:10px">'+(i+1)+'. '+esc(q.q)+'</p>'+inner+'</div>';
+  }).join('');
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:23px">BEFORE YOU GO</h1></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:22px;padding-bottom:78px;overflow:auto">'
+    + body
+    + '<button class="btn-p" style="margin-top:auto" id="sendsurvey">FINISH</button>'
+  + '</div></div>';
+};
+
+V.inbox = function(){
+  var notes = S.feedback || [];
+  var list = notes.length ? notes.map(function(n){
+    return '<div class="card" style="padding:14px">'
+      + '<p class="eyebrow">'+esc(n.screen)+'</p>'
+      + (n.tags && n.tags.length ? '<p style="margin-top:4px;font-size:13px;font-weight:800;color:var(--tang)">'+esc(n.tags.join(', '))+'</p>' : '')
+      + (n.text ? '<p style="margin-top:6px;font-size:15px;font-weight:700;line-height:1.45">'+esc(n.text)+'</p>' : '')
+    + '</div>';
+  }).join('') : '';
+  var n = bundleCount();
+  var stuck = stuckRows().length;
+  return '<div class="scr">'
+  + '<div class="hdr"><button class="back" data-back="1" aria-label="Go back">'+ICON.back+'</button>'
+    + '<h1 style="font-size:25px">YOUR NOTES</h1></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:14px;padding-bottom:78px;overflow:auto">'
+    + '<p class="sub">'+(!n ? 'Tap Feedback on any screen and whatever you write lands here.'
+                            : stuck ? 'Written on this phone. Most of it has gone over already.'
+                                    : 'These went over as you wrote them. Nothing for you to send.')+'</p>'
+    + (stuck ? '<div class="card" style="padding:14px;background:var(--butter)">'
+        + '<p style="font-size:15px;font-weight:800;line-height:1.4">'+stuck+' didn\u2019t get through '+String.fromCharCode(8212)+' probably a patchy signal.</p>'
+        + '<a class="btn-p lnk" style="margin-top:10px" id="sendall" href="'+esc(formLink())+'" target="_blank" rel="noopener">SEND THEM NOW</a></div>' : '')
+    + list
+    + '<p style="font-size:13px;font-weight:700;color:var(--dim2);line-height:1.5">Tester on this phone: '+esc(testerId())+'. '
+      + 'Notes carry that code, the time and the screen you were on '+String.fromCharCode(8212)+' nothing else.</p>'
+  + '</div></div>';
+};
+
+V.thanks = function(){
+  var lines = [];
+  lines.push('CHOMP test — ' + new Date().toLocaleDateString('en-GB'));
+  if(S.survey) QS.forEach(function(q){ if(S.survey[q.k]) lines.push(q.q + '  ' + S.survey[q.k]); });
+  if(S.feedback.length){
+    lines.push('');
+    lines.push('Notes left on screens:');
+    S.feedback.forEach(function(f){ lines.push('• ' + f.screen + (f.tags && f.tags.length ? ' ['+f.tags.join(', ')+']' : '') + (f.text ? ' — ' + f.text : '')); });
+  }
+  lines.push('');
+  var done = pastSwaps().filter(function(x){ return x.status === 'done'; }).length;
+  lines.push('Got as far as: ' + (done ? done + ' completed swap' + (done===1?'':'s')
+    : liveSwaps().length ? 'sent an offer'
+    : S.shelf.length ? 'filled the shelf' : 'the start'));
+  var blob = lines.join('\n');
+  return '<div class="scr">'
+  + '<div style="padding:14px 20px 0"><button class="back" data-back="1" aria-label="Go back">'+ICON.back+'</button></div>'
+  + '<div class="grow pad" style="display:flex;flex-direction:column;gap:18px;padding-top:10px;padding-bottom:78px;overflow:auto">'
+    + '<h1 style="font-size:30px">Thank you — that’s the useful part</h1>'
+    + '<p class="sub">'+(stuckRows().length
+        ? 'Some of it hasn\u2019t got through yet. One tap and it will.'
+        : 'It\u2019s all come through already — nothing else for you to do.')+'</p>'
+    + (stuckRows().length ? '<a class="btn-p lnk" id="sendall" href="'+esc(formLink())+'" target="_blank" rel="noopener">SEND THE REST</a>' : '')
+    + '<button class="btn-t" id="copyall">Copy it for my own records</button>'
+    + '<textarea id="blob" readonly style="min-height:180px;font-size:13px;font-weight:600">'+esc(blob)+'</textarea>'
+    + '<button class="btn-t" id="startover">Start the whole thing again</button>'
+  + '</div></div>';
+};
+
+/* ---------- render ---------- */
+var LABEL = {howitworks:'How it works',obName:'Setup · name',obWorm:'Setup · bookworm',messages:'Messages',notifs:'Notifications',discover:'Your library',books:'Wishlist',swaps:'Swaps',needabook:'We need one back',add:'Add a book',addscan:'Scan',addphoto:'Photo',addtype:'Type the name',addconfirm:'Is this the one?',addunknown:'New to us',home:'Home',books:'Their books',addwish:'Add to wishlist',book:'Book page',mybook:'One of their books',swap:'Messages',didithappen:'Have the books changed hands?',swapped:'Swapped!',settings:'Settings',survey:'Questionnaire',thanks:'Thanks'};
+
+var TABS = ['home','discover','swaps','messages','books'];
+var FIRSTONLY = ['howitworks','obName','obWorm'];   /* the only screens before a name and a worm exist */
+var SETUP = ['obName','obWorm','book','mybook','notifs'];
+var FIRST = ['obName','obWorm'];
+var SETUPTAB = {obName:'', obWorm:'', book:'', mybook:'discover', notifs:''};
+function render(){
+  /* name and bookworm cannot be slipped past, however you arrived */
+  if(firstRun() && FIRSTONLY.indexOf(S.step) < 0){ S.step = S.child ? 'obWorm' : 'obName'; S.stack = []; save(); }
+  var fn = V[S.step] || V.howitworks;
+  document.getElementById('app').innerHTML = fn();
+
+  var onTab = TABS.indexOf(S.step) > -1;
+  var inSetup = SETUP.indexOf(S.step) > -1
+    && !(firstRun() && (S.step === 'obName' || S.step === 'obWorm'));
+  var showNav = (onTab || inSetup) && !firstRun();
+  var top = document.getElementById('top');
+  top.style.display = (S.step === 'howitworks') ? 'none' : 'grid';
+  if(S.step !== 'howitworks'){
+    top.innerHTML = ((firstRun() || S.step === 'notifs') ? '<span></span>' : bellBtn())
+      + '<span class="mark">CHOMP</span>'
+      + (firstRun() ? '<span></span>' : wormBtn(34));
+  }
+
+  var nav = document.getElementById('nav');
+  nav.style.display = showNav ? 'flex' : 'none';
+  if(showNav){
+    var here = onTab ? S.step : SETUPTAB[S.step];
+    nav.innerHTML = NAVTABS.map(function(t){
+      return '<button class="t" data-tab="'+t[0]+'"'+(here===t[0]?' aria-current="page"':'')+'>'
+        + NAVICON[t[0]] + '<span>'+t[1]+'</span></button>';
+    }).join('');
+  }
+  document.getElementById('app').style.paddingBottom = '0px';
+
+  var fab = document.getElementById('fab');
+  fab.style.display = (S.step === 'survey' || S.step === 'thanks' || S.step === 'howitworks') ? 'none' : 'flex';
+  if(S.step === 'swap'){ fab.style.top = 'auto'; fab.style.bottom = '118px'; fab.style.left = '14px'; fab.style.right = 'auto'; }
+  else {
+    fab.style.top = 'auto'; fab.style.bottom = showNav ? '78px' : '14px';
+    /* where the tab bar is up, the row actions are on the right, so the pill sits left */
+    fab.style.right = showNav ? 'auto' : '14px';
+    fab.style.left = showNav ? '14px' : 'auto';
+  }
+  wire();
+}
+
+function wire(){
+  var app = document.getElementById('app');
+  document.querySelectorAll('#top [data-go]').forEach(function(el){
+    el.onclick = function(){ go(el.getAttribute('data-go')); };
+  });
+  document.querySelectorAll('#nav [data-tab]').forEach(function(el){
+    el.onclick = function(){
+      var t = el.getAttribute('data-tab');
+      /* open Swaps on whichever tab is actually waiting on you */
+      if(t === 'swaps'){
+        if(openSwaps('in').length) S.swapTab = 'in';
+        else if(openSwaps('out').length) S.swapTab = 'out';
+      }
+      S.stack = []; go(t, {replace:true});
+    };
+  });
+  app.querySelectorAll('[data-go]').forEach(function(el){
+    el.onclick = function(){ go(el.getAttribute('data-go')); };
+  });
+  app.querySelectorAll('[data-back]').forEach(function(el){ el.onclick = back; });
+  /* the cards answer to a swipe as well as the button */
+  var pane = app.querySelector('.howpane');
+  if(pane){
+    if(S.howFrom){
+      pane.style.setProperty('--howfrom', (S.howFrom > 0 ? 26 : -26) + 'px');
+      pane.classList.add('howslide');
+      S.howFrom = 0;
+    }
+    var sx = null, sy = null, moved = false;
+    var startAt = function(x, y){ sx = x; sy = y; moved = false; };
+    var endAt = function(x, y){
+      if(sx === null) return;
+      var dx = x - sx, dy = y - sy; sx = null;
+      if(Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      howStep(dx < 0 ? 1 : -1);
+    };
+    pane.addEventListener('touchstart', function(e){ var t = e.touches[0]; startAt(t.clientX, t.clientY); }, {passive:true});
+    pane.addEventListener('touchmove', function(){ moved = true; }, {passive:true});
+    pane.addEventListener('touchend', function(e){ var t = e.changedTouches[0]; endAt(t.clientX, t.clientY); }, {passive:true});
+    pane.addEventListener('pointerdown', function(e){ if(e.pointerType !== 'touch') startAt(e.clientX, e.clientY); });
+    pane.addEventListener('pointerup', function(e){ if(e.pointerType !== 'touch') endAt(e.clientX, e.clientY); });
+  }
+  app.querySelectorAll('[data-how]').forEach(function(el){
+    el.onclick = function(){
+      if(el.getAttribute('data-how') === 'next'){ howStep(1); return; }
+      howDone();
+    };
+  });
+  app.querySelectorAll('[data-skip]').forEach(function(el){
+    el.onclick = function(){
+      S.how = 0; save();
+      if(!firstRun() && S.child) back();
+      else { S.stack = []; go(firstRun() ? 'obName' : 'home', {replace:true}); }
+    };
+  });
+  /* the heart on its own, and a double tap on the cover, both add to the wishlist */
+  app.querySelectorAll('[data-heart]').forEach(function(el){
+    el.onclick = function(e){
+      e.stopPropagation();
+      var t = el.getAttribute('data-heart');
+      var at = S.wishes.findIndex(function(w){ return w.title === t; });
+      if(at > -1){ S.wishes.splice(at, 1); save(); toast('Off the wishlist'); render(); return; }
+      heartOn(el, t);
+    };
+  });
+  app.querySelectorAll('[data-cover]').forEach(function(el){
+    var timer = null;
+    el.onclick = function(){
+      var t = el.getAttribute('data-cover');
+      if(timer){ clearTimeout(timer); timer = null;
+        var heart = el.parentNode.querySelector('[data-heart]');
+        if(heart && !heart.classList.contains('on')) heartOn(heart, t); else toast('Already on the wishlist');
+        return; }
+      timer = setTimeout(function(){ timer = null; go('book', {arg:t}); }, 230);
+    };
+  });
+  app.querySelectorAll('[data-book]').forEach(function(el){
+    el.onclick = function(){ go('book', {arg: el.getAttribute('data-book')}); };
+  });
+  app.querySelectorAll('[data-mybook]').forEach(function(el){
+    el.onclick = function(){ go('mybook', {arg: +el.getAttribute('data-mybook')}); };
+  });
+  app.querySelectorAll('[data-year]').forEach(function(el){
+    el.onclick = function(){ S.year = el.getAttribute('data-year'); save(); render(); };
+  });
+  app.querySelectorAll('[data-wish]').forEach(function(el){
+    el.onclick = function(){ addWish(el.getAttribute('data-wish')); };
+  });
+  app.querySelectorAll('[data-shelf]').forEach(function(el){
+    el.onclick = function(){
+      var t = el.getAttribute('data-shelf'), c = cat(t) || {a:''};
+      if(S.shelf.some(function(b){ return b.title === t; })){ toast('Already in your library'); return; }
+      S.shelf.push({title:t, author:c.a, tint:TINTS[S.shelf.length % TINTS.length], status:'up'});
+      save(); render(); toast(t + ' is up for swap');
+    };
+  });
+  app.querySelectorAll('[data-ask]').forEach(function(el){
+    el.onclick = function(){ askToSwap(el.getAttribute('data-ask'), el.getAttribute('data-from')); };
+  });
+  app.querySelectorAll('[data-swaptab]').forEach(function(el){
+    el.onclick = function(){ S.swapTab = el.getAttribute('data-swaptab'); save(); render(); };
+  });
+  app.querySelectorAll('[data-accept]').forEach(function(el){
+    el.onclick = function(){ acceptSwap(el.getAttribute('data-accept')); };
+  });
+  app.querySelectorAll('[data-decline]').forEach(function(el){
+    el.onclick = function(){ declineSwap(el.getAttribute('data-decline')); };
+  });
+  app.querySelectorAll('[data-thread]').forEach(function(el){
+    el.onclick = function(){ go('swap', {arg: el.getAttribute('data-thread')}); };
+  });
+  app.querySelectorAll('[data-note]').forEach(function(el){
+    el.onclick = function(){
+      var n = NOTECACHE[+el.getAttribute('data-note')]; if(!n) return;
+      if(n.tab) S.swapTab = n.tab;
+      go(n.go, {arg: n.arg});
+    };
+  });
+  app.querySelectorAll('[data-hand-open]').forEach(function(el){
+    el.onclick = function(){ go('didithappen', {arg: el.getAttribute('data-hand-open')}); };
+  });
+  app.querySelectorAll('[data-hand]').forEach(function(el){
+    el.onclick = function(){
+      var sw = swapById(el.getAttribute('data-on')); if(!sw) return;
+      var k = el.getAttribute('data-hand');
+      sw[k] = !sw[k]; save(); render();
+    };
+  });
+  app.querySelectorAll('[data-half]').forEach(function(el){
+    el.onclick = function(){
+      var sw = swapById(el.getAttribute('data-half'));
+      if(sw && (sw.gave || sw.got)) toast('Saved — we’ll chase the other half');
+      S.stack = []; S.swapTab = sw ? sw.dir : 'in'; go('swaps', {replace:true});
+    };
+  });
+  app.querySelectorAll('[data-done]').forEach(function(el){
+    el.onclick = function(){
+      var sw = swapById(el.getAttribute('data-done')); if(!sw) return;
+      sw.gave = true; sw.got = true; completeSwap(sw);
+      S.stack = []; go('swapped', {replace:true, arg: sw.id});
+      someoneAsksUs();
+    };
+  });
+  app.querySelectorAll('[data-calloff]').forEach(function(el){
+    el.onclick = function(){
+      var sw = swapById(el.getAttribute('data-calloff')); if(!sw) return;
+      callOffSwap(sw); toast('Called off — the book is back on the shelf');
+      S.stack = []; S.swapTab = 'history'; go('swaps', {replace:true});
+    };
+  });
+  if((b = document.getElementById('msgsend'))) b.onclick = function(){
+    var box = document.getElementById('msgtext');
+    var txt = (box.value || '').trim();
+    if(!txt){ box.focus(); return; }
+    /* read the id off the button itself: `b` has moved on by the time this fires */
+    var sw = swapById(this.getAttribute('data-on')); if(!sw) return;
+    sw.thread.push({who:'me', text: txt}); save(); render();
+  };
+  if((b = document.getElementById('msgtext'))) b.onkeydown = function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('msgsend').click(); }
+  };
+  app.querySelectorAll('[data-reply]').forEach(function(el){
+    el.onclick = function(){
+      var sw = swapById(el.getAttribute('data-on')); if(!sw) return;
+      sw.thread.push({who:'me', text: el.getAttribute('data-reply')}); save(); render();
+    };
+  });
+  app.querySelectorAll('[data-name]').forEach(function(el){
+    el.onclick = function(){ var i = document.getElementById('wname'); if(i) i.value = el.getAttribute('data-name'); };
+  });
+  app.querySelectorAll('[data-pick]').forEach(function(el){
+    el.onclick = function(){
+      S.survey = S.survey || {};
+      S.survey[el.getAttribute('data-pick')] = el.getAttribute('data-val');
+      save(); render();
+    };
+  });
+  app.querySelectorAll('textarea[data-q]').forEach(function(el){
+    el.oninput = function(){ S.survey = S.survey || {}; S.survey[el.getAttribute('data-q')] = el.value; save(); };
+  });
+
+  var b;
+  if((b = document.getElementById('shelfit'))) b.onclick = function(){
+    var c = S.found || pickUnowned();
+    S.shelf.push({title:c.t, author:c.a, tint:TINTS[S.shelf.length % TINTS.length], status:'up'});
+    save(); toast(c.t + ' is on the shelf');
+    S.stack = []; go('discover', {replace:true});
+    someoneAsksUs();
+  };
+  if((b = document.getElementById('typeunknown'))) b.onclick = function(){ go('addunknown'); };
+  if((b = document.getElementById('unkadd'))) b.onclick = function(){
+    var t = (document.getElementById('unkt').value || '').trim();
+    if(!t){ toast('Needs a name'); return; }
+    S.shelf.push({title:t, author:(document.getElementById('unka').value||'').trim(), tint:TINTS[S.shelf.length % TINTS.length], status:'up'});
+    save(); toast(t + ' is on the shelf');
+    S.stack = []; go('discover', {replace:true});
+    someoneAsksUs();
+  };
+  if((b = document.getElementById('offshelf'))) b.onclick = function(){
+    S.shelf.splice(S.arg, 1); save(); toast('Taken off the shelf'); S.stack = []; go('discover', {replace:true});
+  };
+  if((b = document.getElementById('setnotif'))) b.onclick = function(){
+    S.notif = S.notif === 'on' ? 'off' : 'on'; save(); render();
+  };
+  if((b = document.getElementById('leavegroup'))) b.onclick = function(){
+    toast('You\u2019d leave the group here');
+  };
+  if((b = document.getElementById('wipeall'))) b.onclick = function(){
+    S = fresh(); save(); S.stack = []; go('howitworks', {replace:true}); toast('All gone');
+  };
+  if((b = document.getElementById('notifyes'))) b.onclick = function(){
+    S.notif = 'on'; save(); toast('We\u2019ll nudge you'); render();
+  };
+  if((b = document.getElementById('notifno'))) b.onclick = function(){
+    S.notif = 'off'; save(); render();
+  };
+  if((b = document.getElementById('sendsurvey'))) b.onclick = function(){
+    QS.forEach(function(q){
+      var a = S.survey && S.survey[q.k];
+      if(a) queueRow({type:'answer', screen: q.q, text: String(a)});
+    });
+    S.sentAt = Date.now(); save();
+    go('thanks', {replace:true});
+  };
+  if((b = document.getElementById('sendall'))) b.onclick = function(){
+    S.sentAt = Date.now(); save(); setTimeout(render, 400);
+  };
+  if((b = document.getElementById('copyall'))) b.onclick = function(){
+    var ta = document.getElementById('blob');
+    try{
+      navigator.clipboard.writeText(ta.value).then(function(){ toast('Copied'); }, function(){ ta.select(); toast('Select and copy'); });
+    }catch(e){ ta.select(); toast('Select and copy'); }
+  };
+  if((b = document.getElementById('startover'))) b.onclick = function(){
+    S = fresh(); save(); S.stack = []; render();
+  };
+
+  app.querySelectorAll('[data-unshelf]').forEach(function(el){
+    el.onclick = function(){ S.shelf.splice(+el.getAttribute('data-unshelf'), 1); save(); render(); };
+  });
+  app.querySelectorAll('[data-unwish]').forEach(function(el){
+    el.onclick = function(){ S.wishes.splice(+el.getAttribute('data-unwish'), 1); save(); render(); };
+  });
+  app.querySelectorAll('[data-worm]').forEach(function(el){
+    el.onclick = function(){
+      S.worm = S.worm || {char:0, name:''};
+      S.worm.char = +el.getAttribute('data-worm'); save(); render();
+    };
+  });
+  app.querySelectorAll('[data-wormname]').forEach(function(el){
+    el.onclick = function(){ var i = document.getElementById('wname'); if(i) i.value = el.getAttribute('data-wormname'); };
+  });
+  if((b = document.getElementById('obNameNext'))) b.onclick = function(){
+    var v = (document.getElementById('childname').value || '').trim();
+    if(!v){ toast('Pop a first name in'); return; }
+    S.child = v; save();
+    if(firstRun()) go('obWorm'); else back();
+  };
+  if((b = document.getElementById('obDone'))) b.onclick = function(){
+    var v = (document.getElementById('wname').value || '').trim();
+    S.worm = S.worm || {char:0, name:''};
+    var wasFirst = firstRun();
+    S.worm.name = v || WORMS[S.worm.char].name;
+    save();
+    if(wasFirst){ S.stack = []; go('home', {replace:true}); } else back();
+  };
+  var homeq = document.getElementById('homeq');
+  if(homeq) homeq.oninput = function(){
+    var t = (homeq.value || '').trim().toLowerCase(), shown = 0;
+    document.querySelectorAll('[data-hunt]').forEach(function(el){
+      var hit = !t || el.getAttribute('data-hunt').indexOf(t) > -1;
+      el.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    var none = document.getElementById('homenone');
+    if(none) none.style.display = shown ? 'none' : 'block';
+  };
+  var libq = document.getElementById('libq');
+  if(libq) libq.oninput = function(){
+    var t = (libq.value || '').trim().toLowerCase(), shown = 0;
+    document.querySelectorAll('[data-find]').forEach(function(r){
+      var hit = !t || r.getAttribute('data-find').indexOf(t) > -1;
+      r.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    var c = document.getElementById('libcount'), none = document.getElementById('libnone');
+    if(c) c.textContent = (t ? 'MATCHING \u00b7 ' : 'IN YOUR GROUP \u00b7 ') + shown;
+    if(none) none.style.display = shown ? 'none' : '';
+  };
+  var obq = document.getElementById('obq');
+  if(obq) obq.oninput = function(){ searchInto(obq.value, 'obres', 'shelfquick'); };
+  var q = document.getElementById('wishq');
+  if(q) q.oninput = function(){ searchInto(q.value, 'wishres', 'wish'); };
+  var tt = document.getElementById('typetitle');
+  if(tt) tt.oninput = function(){ searchInto(tt.value, 'typeres', 'shelf'); };
+}
+
+function searchInto(term, boxId, mode){
+  var box = document.getElementById(boxId);
+  if(!box) return;
+  term = (term || '').trim().toLowerCase();
+  if(term.length < 2){ box.innerHTML = ''; return; }
+  var hits = CATALOGUE.filter(function(c){
+    return c.t.toLowerCase().indexOf(term) > -1 || c.a.toLowerCase().indexOf(term) > -1;
+  }).slice(0, 4);
+  if(!hits.length){
+    box.innerHTML = '<p style="padding:14px 0;border-top:2px solid var(--hair);font-size:15px;font-weight:700;color:var(--dim)">Nothing with that name. Add it anyway below.</p>';
+    return;
+  }
+  box.innerHTML = hits.map(function(c){
+    return '<button class="row" data-hit="'+esc(c.t)+'" style="width:100%;text-align:left;background:none">'
+      + '<span class="cov" style="background:'+tintOf(c.t)+'"></span>'
+      + '<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:800">'+esc(c.t)+'</span>'
+      + '<span style="display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--dim)">'+esc(c.a)+'</span></span></button>';
+  }).join('');
+  box.querySelectorAll('[data-hit]').forEach(function(el){
+    el.onclick = function(){
+      var t = el.getAttribute('data-hit');
+      if(mode === 'wish'){ addWish(t); }
+      else if(mode === 'shelfquick'){
+        var c = cat(t);
+        if(S.shelf.some(function(b){ return b.title === t; })){ toast('Already on the shelf'); return; }
+        S.shelf.push({title:c.t, author:c.a, tint:TINTS[S.shelf.length % TINTS.length], status:'up'});
+        save(); toast(t + ' added'); render();
+      }
+      else { S.found = cat(t); save(); go('addconfirm'); }
+    };
+  });
+}
+
+var SPARK = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'
+  + '<path d="M12 2.6 Q12.7 9.4 19.4 12 Q12.7 14.6 12 21.4 Q11.3 14.6 4.6 12 Q11.3 9.4 12 2.6 Z" fill="#FFD23F" stroke="#0E2E38" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+
+var HEARTS = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">'
+  + '<path d="M12 20s-7-4.5-7-9.5A4.5 4.5 0 0112 8a4.5 4.5 0 017 2.5c0 5-7 9.5-7 9.5z" fill="none" stroke="#0E2E38" stroke-width="2.4" stroke-linejoin="round"/></svg>'
+  + '<svg class="full" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">'
+  + '<path d="M12 20s-7-4.5-7-9.5A4.5 4.5 0 0112 8a4.5 4.5 0 017 2.5c0 5-7 9.5-7 9.5z" fill="#FF5C9E" stroke="#0E2E38" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+
+/* fill the heart where it stands, so the tap feels like something happened */
+function heartOn(btn, title){
+  if(S.wishes.some(function(w){ return w.title === title; })) return;
+  S.wishes.push({title:title, tint:TINTS[title.length % TINTS.length], asked:false});
+  save();
+  btn.classList.add('on', 'pop');
+  btn.setAttribute('aria-pressed', 'true');
+  btn.setAttribute('aria-label', 'On your wishlist');
+  setTimeout(function(){ btn.classList.remove('pop'); }, 340);
+  toast(title + ' added to your wishlist');
+}
+
+function addWish(title){
+  if(S.wishes.some(function(w){ return w.title === title; })){ toast('Already on the wishlist'); return; }
+  S.wishes.push({title:title, tint:TINTS[title.length % TINTS.length], asked:false});
+  save(); toast(title + ' added');
+  render();
+}
+
+/* ---------- feedback: queued on the phone, sent to your sheet ---------- */
+var FORM_VIEW = 'https://docs.google.com/forms/d/e/1FAIpQLSdgDJf4wV-gyG16svwc5GB18h5TerVYAwMQbfHeDEdMO0ITFA/viewform';
+/* the form's six short answers, in order */
+var FORM_FIELDS = [['tester','entry.840496898'], ['when','entry.479141331'], ['type','entry.1397268756'],
+                   ['screen','entry.916398527'], ['tags','entry.685595839'], ['text','entry.1580257955']];
+
+function testerId(){
+  if(!S.tester) { S.tester = Math.random().toString(36).slice(2, 7).toUpperCase(); save(); }
+  return S.tester;
+}
+function allTags(){
+  var seen = [];
+  (S.feedback || []).forEach(function(n){ (n.tags || []).forEach(function(t){
+    if(seen.indexOf(t) < 0) seen.push(t); }); });
+  return seen;
+}
+/* every note and survey answer as one block, one per line */
+function bundleText(){
+  var lines = (S.feedback || []).map(function(n){
+    return '[' + n.screen + '] ' + ((n.tags || []).join(', ') || '-') + ' | ' + (n.text || '');
+  });
+  QS.forEach(function(q){
+    var a = S.survey && S.survey[q.k];
+    if(a) lines.push('[Survey] ' + q.q + ' \u2014 ' + a);
+  });
+  return lines.join('\n');
+}
+function bundleCount(){
+  var n = (S.feedback || []).length;
+  QS.forEach(function(q){ if(S.survey && S.survey[q.k]) n++; });
+  return n;
+}
+/* ---------- sending: one row per note, retried until it lands ---------- */
+var FORM_POST = FORM_VIEW.replace('/viewform', '/formResponse');
+function rowBody(r){
+  var v = {tester: r.tester, when: r.when, type: r.type, screen: r.screen || '',
+           tags: (r.tags || []).join(', '), text: r.text || ''};
+  return FORM_FIELDS.map(function(f){ return f[1] + '=' + encodeURIComponent(v[f[0]]); })
+    .concat(['fvv=1', 'pageHistory=0']).join('&');
+}
+function queueRow(row){
+  S.outbox = S.outbox || [];
+  row.tester = testerId(); row.when = new Date().toISOString(); row.sent = false;
+  S.outbox.push(row); save(); sendOutbox();
+}
+function sendOutbox(){
+  if(!S.outbox || !S.outbox.length) return;
+  S.outbox.filter(function(r){ return !r.sent && !r.sending; }).forEach(function(r){
+    r.sending = true;
+    fetch(FORM_POST, {method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: rowBody(r)})
+      .then(function(){ r.sent = true; r.sending = false; save(); },
+            function(){ r.sending = false; save(); });
+  });
+}
+function stuckRows(){ return (S.outbox || []).filter(function(r){ return !r.sent; }); }
+
+/* the form, opened with everything already in its boxes */
+function formLink(){
+  var txt = stuckRows().map(function(r){
+    return '[' + (r.screen || '') + '] ' + ((r.tags || []).join(', ') || '-') + ' | ' + (r.text || '');
+  }).join('\n');
+  if(txt.length > 6000) txt = txt.slice(0, 6000) + '\n\u2026(trimmed)';
+  var v = {tester: testerId(), when: new Date().toISOString(), type: 'bundle',
+           screen: (S.feedback || []).length + ' notes', tags: allTags().join(', '), text: txt};
+  return FORM_VIEW + '?usp=pp_url&' + FORM_FIELDS.map(function(f){
+    return f[1] + '=' + encodeURIComponent(v[f[0]]);
+  }).join('&');
+}
+
+var FTAGS = ['Confusing','Too much reading','Slow','Love this','Broken'];
+var picked = [];
+document.getElementById('fab').onclick = function(){
+  picked = [];
+  var where = LABEL[S.step] || S.step;
+  var sheet = document.getElementById('sheet');
+  sheet.innerHTML = '<p class="eyebrow">ON THIS SCREEN</p>'
+    + '<h1 style="font-size:25px;margin:6px 0 14px">'+esc(where)+'</h1>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'
+      + FTAGS.map(function(t){ return '<button class="tag" data-ft="'+t+'" aria-pressed="false">'+t+'</button>'; }).join('')
+    + '</div>'
+    + '<textarea id="ftext" placeholder="What did you make of it? Good or bad, as little as you like."></textarea>'
+    + '<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">'
+      + '<button class="btn-p" id="fsend">DONE</button>'
+      + '<button class="btn-t" id="fclose">Close</button></div>'
+    + '<p style="margin-top:12px;font-size:13px;font-weight:700;color:var(--dim2);line-height:1.5">'
+      + 'Comes straight to the person running the test. '
+      + S.feedback.length+' note'+(S.feedback.length===1?'':'s')+' so far.</p>';
+  document.getElementById('veil').style.display = 'block';
+  sheet.querySelectorAll('[data-ft]').forEach(function(el){
+    el.onclick = function(){
+      var t = el.getAttribute('data-ft');
+      var i = picked.indexOf(t);
+      if(i > -1){ picked.splice(i,1); el.setAttribute('aria-pressed','false'); }
+      else { picked.push(t); el.setAttribute('aria-pressed','true'); }
+    };
+  });
+  document.getElementById('fclose').onclick = closeSheet;
+  document.getElementById('fsend').onclick = function(){
+    var txt = (document.getElementById('ftext').value || '').trim();
+    if(!txt && !picked.length){ toast('Pick a tag or type something'); return; }
+    S.feedback.push({screen: where, tags: picked.slice(), text: txt, ts: Date.now()});
+    queueRow({type:'note', screen: where, tags: picked.slice(), text: txt});
+    save(); closeSheet();
+    toast('Got it — ' + S.feedback.length + ' note' + (S.feedback.length === 1 ? '' : 's') + ' so far');
+  };
+};
+function closeSheet(){ document.getElementById('veil').style.display = 'none'; }
+document.getElementById('veil').onclick = function(e){ if(e.target.id === 'veil') closeSheet(); };
+
+render();
+try{ (S.outbox || []).forEach(function(r){ r.sending = false; }); sendOutbox(); }catch(e){}
+someoneAsksUs();
+</script>
+</body>
+</html>
